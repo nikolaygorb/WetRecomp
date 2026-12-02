@@ -16,6 +16,7 @@
 #include "game_cvars.h"
 #include "mod/mouse_look/mouse_look.h"
 #include "render/display_refresh.h"
+#include "render/engine/engine.h"
 #include "render/graphics_backend.h"
 #include "utils.h"
 
@@ -39,11 +40,14 @@ public:
   {
     display_refresh::MatchDisplayRefreshRate();
     graphics_backend::LoadGpuPlugin(config);
+    wet::engine::ConfigureRenderer();
   }
 
   void OnPostSetup() override
   {
     utils::LoadSettingsFiles();
+
+    wet::engine::Initialize();
 
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
     // SDK exposes the perf_log_csv cvar but never wires it up; do it here so
@@ -62,11 +66,21 @@ public:
 
   void OnCreateDialogs(rex::ui::ImGuiDrawer *drawer) override
   {
-    wet::mouse::MouseLook::Get().Attach(window(), drawer);
+    wet::mouse::MouseLook::Get().Attach(window(), drawer, [this]
+                                      { return HasInteractiveOverlay(); });
+  }
+
+  void OnPreTerminateTitle() override
+  {
+    wet::engine::Shutdown();
+#ifdef REXGLUE_ENABLE_PERF_COUNTERS
+    rex::perf::FlushCsv();
+#endif
   }
 
   void OnShutdown() override
   {
+    wet::engine::Shutdown();
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
     rex::perf::FlushCsv();
 #endif

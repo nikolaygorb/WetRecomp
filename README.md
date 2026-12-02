@@ -16,18 +16,10 @@ Fully playable: video, audio, gameplay, achievements, and progression all work.
 - [extract-xiso](https://github.com/XboxDev/extract-xiso/releases) and your own legally-owned copy of WET:
   Title ID `425307DB` (disc XA-2498), Media ID `3077A693`, Module hash `9A084828F85F951B`
 
-## Game data
+## Game data installation
 
-Extract the Xbox 360 ISO with `extract-xiso.exe -x WET.iso`, then copy the contents into `assets/` (gitignored):
-
-```
-assets/
-  default.xex
-  nxeart
-  lu0/  lu1/
-  media/  movies0/  movies1/
-  streams0/  streams1/
-```
+1. Verify your own legal copy of game by [ABGX360](https://github.com/BakasuraRCE/abgx360) with provided hashes.
+2. Extract the Xbox 360 ISO with [extract-xiso](https://github.com/XboxDev/extract-xiso/releases) `-x disk.iso`, then copy the contents into `assets/` (gitignored), so `default.xex` sits at `assets/default.xex` alongside the rest of the disc's files.
 
 ## Build
 

@@ -34,7 +34,11 @@ set(WETRECOMP_SOURCES
     src/render/graphics_backend.cpp
     src/render/gpu_wait_hook.cpp
     src/render/native_memory_hook.cpp
+    src/render/engine/engine.cpp
+    src/render/engine/render_hooks.cpp
+    src/render/engine/scene_probe.cpp
     src/platform/language_hook.cpp
+    src/platform/skip_intro.cpp
     src/mod/mouse_look/mouse_look.cpp
     src/mod/mouse_look/hook.cpp
 )

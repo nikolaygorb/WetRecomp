@@ -64,6 +64,7 @@ Main keys. "Value" is what the checked-in file sets; "Built-in default" is the c
 | `unregistered_function_log` | `"unregistered_functions.txt"` | `""` | Appends each guest address called without a recompiled function to this file, as a `[functions]` entry for the project config |
 | `trace_gpu_prefix` | `"traces"` | `""` | Folder for GPU frame traces (recorded with `bind_gpu_trace`); empty turns recording off |
 | `wet_fps60_unlock` | `true` | `false` | Ported xenia-canary "60 FPS" patch; can affect physics/animation timing |
+| `wet_skip_intro` | `true` | `false` | Skip the startup Bethesda, A2M, legal and VariousLogos movies. Preserves boot checks and story/level movies. Restart after changing it. Hook in [`src/platform/skip_intro.cpp`](../src/platform/skip_intro.cpp); also available as **Skip intro** on the launcher's Game page. |
 | `wet_disable_motion_blur` | `false` | `false` | Disable motion blur |
 | `wet_disable_depth_of_field` | `false` | `false` | Disable depth of field |
 | `wet_disable_shaky_camera` | `false` | `false` | Disable shaky camera + film effect |

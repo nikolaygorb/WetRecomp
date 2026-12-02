@@ -52,17 +52,17 @@ wet_mouse_invert_y = false
 
 # Controller buttons
 keybind_a = "Semicolon,Space"          # A button
-keybind_b = "Quote,Backspace"          # B button
+keybind_b = "Quote,Backspace,C"        # B button
 keybind_x = "Q"                        # X button
 keybind_y = "E"                        # Y button
 
 # Triggers (analog)
-keybind_left_trigger = "I,RMB"       # Left trigger (aim)
-keybind_right_trigger = "O,LMB"      # Right trigger (fire)
+keybind_left_trigger = "I,RMB"         # Left trigger (aim)
+keybind_right_trigger = "O,LMB"        # Right trigger (fire)
 
 # Shoulder buttons
-keybind_left_shoulder = "1"            # Left shoulder (LB)
-keybind_right_shoulder = "3"           # Right shoulder (RB)
+keybind_left_shoulder = "1,R"          # Left shoulder (LB)
+keybind_right_shoulder = "3,T"         # Right shoulder (RB)
 
 # Left stick (analog)
 keybind_lstick_up = "W"                # Left stick up

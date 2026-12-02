@@ -8,6 +8,7 @@ required_files = ["assets/default.xex"]
 
 [common]
 hide = ["max_local_users"]  # single player
+enable = ["native_temporal_upscaler", "native_scene_upscale", "native_fsr_sharpness", "native_frame_generation"]
 
 [theme]
 bg = "#170B09"
@@ -40,6 +41,15 @@ texture = { kind = "distress", color = "#A3140E", amount = 1.0, scale = 3 }
 #------------------------------------------------------------------------------
 # Game
 #------------------------------------------------------------------------------
+
+[[row]]
+page = "Game"
+key = "wet_skip_intro"
+kind = "toggle"
+label = "Skip intro"
+default = false
+restart = true
+help = "Skips the startup logo movies. Story and level movies still play."
 
 [[row]]
 page = "Game"
@@ -88,6 +98,16 @@ help = "Off steadies the camera in cutscenes and slow motion."
 #------------------------------------------------------------------------------
 # Controls
 #------------------------------------------------------------------------------
+
+[[row]]
+page = "Controls"
+key = "bind_settings"
+file = "mapping"
+kind = "keybind"
+label = "Setting menu"
+default = "F4"
+disabled = true
+help = "Open the settings menu while playing. This binding cannot be changed in the launcher."
 
 [[row]]
 page = "Controls"

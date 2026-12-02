@@ -21,7 +21,6 @@ This page lists the image quality options of titles built with ReXGlue, and the 
 
 Builds made with the optional AMD FidelityFX SDK (`REXGLUE_ENABLE_FIDELITYFX=ON`) also offer `present_effect = fsr2` / `fsr3` and `present_fsr_quality_mode`. They are experimental: the title does not yet give the upscaler depth, motion vectors or camera jitter, so it works on one frame at a time and is usually no better than `fsr`.
 
-DLSS, XeSS, FSR 2 and later as real temporal upscalers, frame generation inside the title, and ambient occlusion are not available yet. They need per-title support.
 
 ## Texture replacement (HD texture packs)
 
