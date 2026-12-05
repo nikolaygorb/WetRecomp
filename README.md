@@ -10,11 +10,19 @@ A static recompilation of [**WET**](https://en.wikipedia.org/wiki/Wet_(video_gam
 
 Fully playable: video, audio, gameplay, achievements, and progression all work.
 
+## Project completion
+
+The project has reached its intended final state and is playable from start to finish.
+
+As a personal hobby project, it is maintained on a best-effort basis, with fixes and improvements made as time permits.
+
+Bug reports are welcome. Please follow the README instructions before reporting an issue and include relevant logs, reproduction steps, and system specifications. Individual technical support is not provided.
+
 ## Requirements
 
 - CMake 3.25+, Ninja, Clang/LLVM (clang-cl works too)
 - [extract-xiso](https://github.com/XboxDev/extract-xiso/releases) and your own legally-owned copy of WET:
-  Title ID `425307DB` (disc XA-2498), Media ID `3077A693`, Module hash `9A084828F85F951B`
+  Title ID `425307DB` (disc XA-2498), Media ID `666E3BB8`, Module hash `9A084828F85F951B`
 
 ## Game data installation
 
