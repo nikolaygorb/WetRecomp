@@ -8,7 +8,8 @@ A static recompilation of [**WET**](https://en.wikipedia.org/wiki/Wet_(video_gam
 
 ## Status
 
-Fully playable: video, audio, gameplay, achievements, and progression all work.
+Fully playable: video, audio, gameplay, achievements, and progression all work. 
+Game physics might be broken on very high (>240) FPS. So disabling vsync is on your own conscience.
 
 ## Project completion
 
