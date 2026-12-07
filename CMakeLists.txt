@@ -30,6 +30,7 @@ include(generated/rexglue.cmake)
 set(WETRECOMP_SOURCES
     src/main.cpp
     src/game_patches.cpp
+    src/hud/swf_image.cpp
     src/physics/broadphase_pairs.cpp
     src/render/display_refresh.cpp
     src/render/graphics_backend.cpp
