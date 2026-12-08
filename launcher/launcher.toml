@@ -73,7 +73,7 @@ page = "Game"
 key = "wet_disable_depth_of_field"
 kind = "toggle"
 invert = true
-label = "Depth of field"
+label = "Disable depth of field"
 default = false
 help = "Off removes the blur on distant objects."
 
@@ -82,7 +82,7 @@ page = "Game"
 key = "wet_disable_motion_blur"
 kind = "toggle"
 invert = true
-label = "Motion blur"
+label = "Disable motion blur"
 default = false
 help = "Off removes the camera motion blur."
 
@@ -91,9 +91,22 @@ page = "Game"
 key = "wet_disable_shaky_camera"
 kind = "toggle"
 invert = true
-label = "Camera shake"
+label = "Disable camera shake"
 default = false
 help = "Off steadies the camera in cutscenes and slow motion."
+
+[[row]]
+page = "Game"
+key = "wet_fov_scale"
+kind = "slider"
+label = "Field of view"
+min = 0.75
+max = 2.2
+step = 0.05
+decimals = 2
+suffix = "×"
+default = 1.0
+help = "Camera view height times this; 1 is the original. Sprint and aim zoom keep their ratios. F6 changes it in game."
 
 #------------------------------------------------------------------------------
 # Controls
