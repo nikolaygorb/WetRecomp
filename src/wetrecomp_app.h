@@ -14,6 +14,7 @@
 
 #include "debug_tools.h"
 #include "game_cvars.h"
+#include "mod/fov/fov.h"
 #include "mod/mouse_look/mouse_look.h"
 #include "render/display_refresh.h"
 #include "render/engine/engine.h"
@@ -66,8 +67,14 @@ public:
 
   void OnCreateDialogs(rex::ui::ImGuiDrawer *drawer) override
   {
+    wet::fov::Init(drawer);
     wet::mouse::MouseLook::Get().Attach(window(), drawer, [this]
                                       { return HasInteractiveOverlay(); });
+  }
+
+  bool HasAppOverlay() const override
+  {
+    return wet::fov::IsOpen();
   }
 
   void OnPreTerminateTitle() override
@@ -81,6 +88,7 @@ public:
   void OnShutdown() override
   {
     wet::engine::Shutdown();
+    wet::fov::Shutdown();
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
     rex::perf::FlushCsv();
 #endif

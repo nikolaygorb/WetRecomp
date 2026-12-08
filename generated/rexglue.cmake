@@ -90,9 +90,11 @@ if(REXGLUE_RECOMP_ISA AND CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64")
 endif()
 
 # Profile-guided optimization of the generated code (clang): "" off; generate
-# builds it instrumented (run the title, the profile is written on exit to
-# LLVM_PROFILE_FILE, default.profraw by default; merge with llvm-profdata);
-# a .profdata file builds it optimized with that profile.
+# builds it instrumented: when the game exits normally the executable writes
+# one raw profile per module to <REXGLUE_PGO_DIR>/recomp-raw, merged across
+# runs (LLVM_PROFILE_FILE overrides that place), and the SDK's pgo-merge target
+# merges them into <REXGLUE_PGO_DIR>/recomp.profdata. A .profdata file builds it
+# optimized with that profile. The title template's PGO presets set both.
 set(REXGLUE_RECOMP_PGO "" CACHE STRING
     "Profile-guided optimization of the generated code: empty, generate or a .profdata file")
 set(REXGLUE_RECOMP_LINK_OPTIONS "")
@@ -101,15 +103,26 @@ if(REXGLUE_RECOMP_PGO)
         message(FATAL_ERROR "REXGLUE_RECOMP_PGO needs clang")
     endif()
     if(REXGLUE_RECOMP_PGO STREQUAL "generate")
-        list(APPEND REXGLUE_RECOMP_OPTIONS -fprofile-instr-generate)
-        list(APPEND REXGLUE_RECOMP_LINK_OPTIONS -fprofile-instr-generate)
+        # REXGLUE_PGO_DIR: the SDK's, when it is built from source.
+        if(REXGLUE_PGO_DIR)
+            set(_rexglue_recomp_pgo_file "${REXGLUE_PGO_DIR}/recomp-raw/recomp_%m.profraw")
+        else()
+            set(_rexglue_recomp_pgo_file "${CMAKE_SOURCE_DIR}/pgo/recomp-raw/recomp_%m.profraw")
+        endif()
+        list(APPEND REXGLUE_RECOMP_OPTIONS "-fprofile-instr-generate=${_rexglue_recomp_pgo_file}")
+        list(APPEND REXGLUE_RECOMP_LINK_OPTIONS "-fprofile-instr-generate=${_rexglue_recomp_pgo_file}")
         list(APPEND REXGLUE_RECOMP_HOST_DEFINITIONS REXGLUE_RECOMP_PGO_GENERATE=1)
     else()
         if(NOT EXISTS "${REXGLUE_RECOMP_PGO}")
             message(FATAL_ERROR "REXGLUE_RECOMP_PGO: no profile at ${REXGLUE_RECOMP_PGO}")
         endif()
+        # A new profile reconfigures, and its hash in the options rebuilds the
+        # generated code with it.
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${REXGLUE_RECOMP_PGO}")
+        file(MD5 "${REXGLUE_RECOMP_PGO}" _rexglue_recomp_pgo_md5)
         list(APPEND REXGLUE_RECOMP_OPTIONS "-fprofile-instr-use=${REXGLUE_RECOMP_PGO}"
-            -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date)
+            -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date
+            -DREXGLUE_RECOMP_PGO_PROFILE_ID=${_rexglue_recomp_pgo_md5})
     endif()
 endif()
 

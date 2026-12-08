@@ -5,3 +5,4 @@ generated/*
 !generated/rexglue.cmake
 out/*
 *.log
+pgo

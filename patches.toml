@@ -67,3 +67,14 @@ registers = ["r1", "r30", "r31", "f2", "f28"]
 address = 0x829B82D0
 name = "WetMouseLookTouched"
 registers = ["r10", "r29"]
+
+[[midasm_hook]]
+address = 0x82F0EEA0
+name = "WetHavokSleepCheckBodies"
+registers = ["r9", "r11", "r31"]
+
+
+[[midasm_hook]]
+address = 0x82F0FD34
+name = "WetHavokSleepCheckIslands"
+registers = ["r8", "r11", "r31"]

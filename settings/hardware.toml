@@ -88,12 +88,17 @@ log_level = "info"
 #perf_log_csv = "benchmark.csv"
 #frame_stats_interval = 5
 #thread_sampler_delay = 30
+#native_gpu_time_by_pass = true
+#native_gpu_time_by_operation = true
+#gpu_debug_markers = true
+#native_log_transfer_use = true
 
 # Enable runtime debug tools (stub sweep, missing function scan).
 # Produces logs/missed_functions.txt and logs/stub_sweep.txt.
 dev_debug_runtime = false
 unregistered_function_log = "unregistered_functions.txt"
 trace_gpu_prefix = "traces"
+wet_issue_diagnostics = true
 
 # Ported xenia-canary game-patches for WET (src/game_patches.cpp, hooks in
 # patches.toml). The 60 FPS patch is off in the compiled default (as upstream):
@@ -102,6 +107,18 @@ wet_fps60_unlock = true
 wet_disable_motion_blur = false
 wet_disable_depth_of_field = false
 wet_disable_shaky_camera = false
+
+# Gameplay camera field of view, 0.75-2.2 times the original (1 = original; zoom keeps
+# its ratio, cutscenes keep theirs). F6 opens a slider in game.
+wet_fov_scale = 1.0
+
+# Havok above 30 FPS (src/physics/havok_timing.cpp): slow-body damping and sleep checks
+# stay at the console's 30 Hz, so bodies and dropped weapons don't freeze in mid-air.
+wet_physics_timing_fix = true
+# Engine physics step mode, for A/B tests: -1 = game (steps of at most 1/30 s),
+# 0 = one step per frame, 1/2/3 = fixed 1/30, 1/60, 1/120 s steps (bodies then move in
+# those steps), 4/5/6 = steps of at most 1/30, 1/60, 1/120 s.
+wet_physics_step_mode = -1
 
 # Skip the startup logo movies; restart after changing this.
 wet_skip_intro = false

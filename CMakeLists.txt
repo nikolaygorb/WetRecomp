@@ -31,7 +31,9 @@ set(WETRECOMP_SOURCES
     src/main.cpp
     src/game_patches.cpp
     src/hud/swf_image.cpp
+    src/diagnostics/issue_lifetimes.cpp
     src/physics/broadphase_pairs.cpp
+    src/physics/havok_timing.cpp
     src/render/display_refresh.cpp
     src/render/graphics_backend.cpp
     src/render/gpu_wait_hook.cpp
@@ -43,6 +45,8 @@ set(WETRECOMP_SOURCES
     src/platform/skip_intro.cpp
     src/mod/mouse_look/mouse_look.cpp
     src/mod/mouse_look/hook.cpp
+    src/mod/fov/fov_hook.cpp
+    src/mod/fov/fov_settings.cpp
 )
 
 # Windows resources (icon)

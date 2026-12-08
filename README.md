@@ -8,8 +8,14 @@ A static recompilation of [**WET**](https://en.wikipedia.org/wiki/Wet_(video_gam
 
 ## Status
 
-Fully playable: video, audio, gameplay, achievements, and progression all work. 
-Game physics might be broken on very high (>240) FPS. So disabling vsync is on your own conscience.
+Fully playable: video, audio, gameplay, achievements, and progression all work.
+
+The game's physics is fixed for frame rates above the console's 30 FPS: bodies and dropped weapons no longer hang in mid-air at high FPS (tested at 144 FPS). Running without vsync at very high frame rates is still untested, so do that at your own risk.
+
+## Mods
+
+- **Field of view slider**: press **F6** in game to widen or narrow the view (75–220% of the original). Cutscenes keep their original framing. Use Save to config in the F4 Settings overlay to keep the value.
+- **Mouse look**: the mouse turns the camera directly, with adjustable sensitivity and inversion in `settings/mapping.toml`.
 
 ## Project completion
 
