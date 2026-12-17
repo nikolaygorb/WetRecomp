@@ -14,6 +14,11 @@
 
 #include "debug_tools.h"
 #include "game_cvars.h"
+#include "game_patches.h"
+#include "menu/exit_game.h"
+#include "menu/scaleform/movie.h"
+#include "menu/scaleform/pointer.h"
+#include "settings/input/capture.h"
 #include "mod/fov/fov.h"
 #include "mod/mouse_look/mouse_look.h"
 #include "render/display_refresh.h"
@@ -30,6 +35,8 @@ class WetrecompApp : public rex::ReXApp
 public:
   using rex::ReXApp::ReXApp;
 
+  ~WetrecompApp() override { wet::menu::ClearMovieOverrides(); }
+
   static std::unique_ptr<rex::ui::WindowedApp> Create(
       rex::ui::WindowedAppContext &ctx)
   {
@@ -39,15 +46,15 @@ public:
 
   void OnPreSetup(rex::RuntimeConfig &config) override
   {
-    display_refresh::MatchDisplayRefreshRate();
     graphics_backend::LoadGpuPlugin(config);
+    utils::LoadSettingsFiles();
+    display_refresh::MatchDisplayRefreshRate();
+    wet::InitializeFrameRate();
     wet::engine::ConfigureRenderer();
   }
 
   void OnPostSetup() override
   {
-    utils::LoadSettingsFiles();
-
     wet::engine::Initialize();
 
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
@@ -67,9 +74,12 @@ public:
 
   void OnCreateDialogs(rex::ui::ImGuiDrawer *drawer) override
   {
+    wet::menu::SetExitWindow(window());
+    wet::settings::input::Attach(window());
     wet::fov::Init(drawer);
     wet::mouse::MouseLook::Get().Attach(window(), drawer, [this]
                                       { return HasInteractiveOverlay(); });
+    wet::menu::AttachPointer(window());
   }
 
   bool HasAppOverlay() const override
@@ -79,6 +89,10 @@ public:
 
   void OnPreTerminateTitle() override
   {
+    wet::menu::SetExitWindow(nullptr);
+    wet::menu::DetachPointer();
+    wet::mouse::MouseLook::Get().Detach();
+    wet::settings::input::Detach();
     wet::engine::Shutdown();
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS
     rex::perf::FlushCsv();
@@ -87,6 +101,10 @@ public:
 
   void OnShutdown() override
   {
+    wet::menu::SetExitWindow(nullptr);
+    wet::menu::DetachPointer();
+    wet::mouse::MouseLook::Get().Detach();
+    wet::settings::input::Detach();
     wet::engine::Shutdown();
     wet::fov::Shutdown();
 #ifdef REXGLUE_ENABLE_PERF_COUNTERS

@@ -27,12 +27,14 @@ present_fsr_max_upsampling_passes = 1
 present_cas_additional_sharpness = 0.2
 
 # native render option
-native_resolution_scale = 2
+native_resolution_scale = 2.00
 native_defer_full_resolve_loads = true
 native_temporal_upscaler = "off"
 native_scene_upscale = false
 native_fsr_sharpness = 0.5
 native_frame_generation = "off"
+native_specialize_texture_formats_geometry = true
+spirv_fast_zero_products = true
 
 readback_memexport = true
 readback_memexport_fast = true
@@ -42,6 +44,7 @@ gpu_allow_invalid_fetch_constants = true
 depth_bias_shader_offset = true
 shared_memory_skip_unchanged_uploads = true
 async_depth_only_pipelines = true
+shared_memory_hot_index_pages = true
 
 window_width = 1920
 window_height = 1080
@@ -52,6 +55,7 @@ render_target_path_d3d12 = "rtv"
 render_target_path_vulkan = "fbo"
 store_shaders = true
 present_letterbox = true
+display_aspect = "auto"
 
 d3d12_adapter = -1
 d3d12_allow_variable_refresh_rate_and_tearing = true
@@ -98,12 +102,13 @@ log_level = "info"
 dev_debug_runtime = false
 unregistered_function_log = "unregistered_functions.txt"
 trace_gpu_prefix = "traces"
-wet_issue_diagnostics = true
+wet_issue_diagnostics = false
 
 # Ported xenia-canary game-patches for WET (src/game_patches.cpp, hooks in
-# patches.toml). The 60 FPS patch is off in the compiled default (as upstream):
-# it can affect physics/animation timing.
-wet_fps60_unlock = true
+# patches.toml).
+# Frame-rate cap: 30 (console), 60, 100, 120, 144 (up to 240). Sets guest_vblank_rate,
+# so it needs vsync = true.
+wet_target_fps = 60
 wet_disable_motion_blur = false
 wet_disable_depth_of_field = false
 wet_disable_shaky_camera = false

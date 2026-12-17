@@ -8,7 +8,9 @@ required_files = ["assets/default.xex"]
 
 [common]
 hide = ["max_local_users"]  # single player
-enable = ["native_temporal_upscaler", "native_scene_upscale", "native_fsr_sharpness", "native_frame_generation"]
+# display_aspect: ultrawide, src/render/aspect_ratio.cpp.
+enable = ["native_temporal_upscaler", "native_scene_upscale", "native_fsr_sharpness", "native_frame_generation",
+          "display_aspect"]
 
 [theme]
 bg = "#170B09"
@@ -38,6 +40,16 @@ plate = { color = "#A3140E", pad_x = 20, pad_y = 6 }
 rotate = 4
 texture = { kind = "distress", color = "#A3140E", amount = 1.0, scale = 3 }
 
+[[row]]
+page = "Display"
+key = "wet_target_fps"
+kind = "choice"
+label = "Framerate limit"
+choices = [[30, "30 FPS"], [60, "60 FPS"], [100, "100 FPS"], [120, "120 FPS"], [144, "144 FPS"]]
+default = 60
+restart = true
+help = "Maximum frame rate. 30 is the original. Needs VSync on. Restart after changing it."
+
 #------------------------------------------------------------------------------
 # Game
 #------------------------------------------------------------------------------
@@ -50,23 +62,6 @@ label = "Skip intro"
 default = false
 restart = true
 help = "Skips the startup logo movies. Story and level movies still play."
-
-[[row]]
-page = "Game"
-key = "wet_fps60_unlock"
-kind = "toggle"
-label = "60 fps"
-default = true
-restart = true
-help = "Runs the game at 60 frames per second instead of the original 30."
-
-[[row]]
-page = "Game"
-key = "wet_match_display_refresh"
-kind = "toggle"
-label = "Match the monitor's refresh"
-default = true
-help = "Paces frames to the monitor's refresh rate for even motion."
 
 [[row]]
 page = "Game"
@@ -124,6 +119,15 @@ help = "Open the settings menu while playing. This binding cannot be changed in 
 
 [[row]]
 page = "Controls"
+key = "wet_mouse_menu_pointer"
+file = "mapping"
+kind = "toggle"
+label = "Mouse in menus"
+default = true
+help = "Use the cursor to select menu items. Right-click goes back, and the wheel moves the selection."
+
+[[row]]
+page = "Controls"
 key = "wet_mouse_look"
 file = "mapping"
 kind = "toggle"
@@ -174,6 +178,7 @@ page = "Advanced"
 key = "wet_gpu_wait_mode"
 kind = "choice"
 label = "GPU wait"
-choices = [[0, "Spin"], [1, "Yield"], [2, "Sleep"]]
-default = 2
-help = "How the game thread waits for free command-buffer space. Spin is the original (a full CPU core), Yield gives the core away, Sleep naps 200 µs."
+choices = [[0, "Spin"], [1, "Yield"], [2, "Sleep"], [3, "Pause"]]
+default = 1
+restart = true
+help = "How the game thread waits for free command-buffer space. Spin is the original (a full CPU core), Yield gives the core away, Sleep naps 200 µs, Pause spins gently and notices the GPU soonest."

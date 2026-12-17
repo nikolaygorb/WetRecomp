@@ -18,6 +18,20 @@ Flat `key = value` only — no `[Table]` headers (the loader reads root-level ke
 
 Precedence: `--flag=value` > `REX_FLAG=value` > `settings/*.toml` > compiled default.
 
+## In-game PC Settings
+
+The mouse works in the main menu, pause menu, and PC Settings. Left-click selects, right-click
+goes back, and the wheel moves through the list or rotates the main menu carousel.
+Set `wet_mouse_menu_pointer = false` in `mapping.toml` to turn off menu mouse input.
+
+Open **Options > PC Settings** from the main menu or pause menu with the Native renderer and both valid config files present.
+**Apply** saves changes to the corresponding file. Screen mode takes effect immediately;
+other changes need a game restart so the renderer and input threads start with the new settings.
+
+**Controls > Key Bindings** edits keyboard and mouse assignments, not physical gamepad buttons.
+Select **Replace**, **Add**, or **Clear**. To capture a key or button, press and release it;
+Esc cancels capture. The launcher and the game use the same comma-separated mapping format.
+
 ## `hardware.toml`
 
 Main keys. "Value" is what the checked-in file sets; "Built-in default" is the compiled value used when the key is absent. Every ReXGlue (SDK) rendering option, with its values, is described in [`faq.md`](faq.md).
@@ -40,6 +54,7 @@ Main keys. "Value" is what the checked-in file sets; "Built-in default" is the c
 | `readback_memexport` / `readback_memexport_fast` | `true` / `true` | `true` / `true` | Copy shader memory writes back to the CPU (fast double-buffered path) |
 | `readback_resolve` | `"fast"` | `"none"` | Copy render-to-texture results back to the CPU: `none`, `fast`, `some`, `full`. The legacy `d3d12_readback_resolve` in the file is ignored while this is set |
 | `shared_memory_skip_unchanged_uploads` | `true` | `false` | D3D12/Vulkan: don't re-upload 4 KB pages whose bytes are unchanged |
+| `shared_memory_hot_index_pages` | `true` | `false` | Index data the game rewrites every frame is no longer write-protected; it is compared with its last upload instead. Less CPU per draw in busy scenes. Read at start |
 | `async_depth_only_pipelines` | `true` | `false` | With `async_shader_compilation`, also build depth-only pipelines (shadows) in the background; shadows can be missing for a moment when one is new |
 | `depth_bias_shader_offset` | `true` | `false` | Applies depth bias in the shader (fixes flickering decals/shadows) |
 | `gpu_allow_invalid_fetch_constants` | `true` | `false` | Draw even with broken vertex/texture descriptors instead of skipping the draw |
@@ -53,6 +68,7 @@ Main keys. "Value" is what the checked-in file sets; "Built-in default" is the c
 | `fullscreen` | `true` | `true` | Host fullscreen |
 | `resolution` | `"1920x1080"` | `""` | Sets both the console video mode the game sees and the window size |
 | `present_letterbox` | `true` | `true` | Letterbox instead of stretch |
+| `display_aspect` | `"auto"` | `"original"` | Ultrawide (SDK setting, launcher and in-game **PC Settings > Display**): `auto` follows the window's or monitor's shape, so a 21:9 or 32:9 resolution shows more at the sides instead of black bars; `original` keeps 16:9; or a ratio such as `21:9`, `43:18`, `32:9`. Limited to 16:9-32:9. Every 3D camera (gameplay and cutscenes) widens its view, the vertical view stays (Hor+); the HUD, menus, movies and loading screens stay 16:9 in the centre. Changes while the game runs |
 | `d3d12_queue_priority` | `2` | `1` | GPU queue priority: `0` normal, `1` high, `2` realtime (may need administrator rights) |
 | `d3d12_break_on_error` / `d3d12_break_on_warning` | `false` | `false` | Only with `d3d12_debug = true` (D3D12 debug layer; not in the file, leave off) |
 | `depth_float24_convert_in_pixel_shader` | not in the file | `false` | Exact 24-bit float depth in the pixel shader (also the native renderer). The game no longer turns it on by itself on Vulkan; set it here if Z-fighting shows |
@@ -63,13 +79,13 @@ Main keys. "Value" is what the checked-in file sets; "Built-in default" is the c
 | `dev_debug_runtime` | `false` | `false` | Enable runtime debug tools (stub sweep, missing function scan) |
 | `unregistered_function_log` | `"unregistered_functions.txt"` | `""` | Appends each guest address called without a recompiled function to this file, as a `[functions]` entry for the project config |
 | `trace_gpu_prefix` | `"traces"` | `""` | Folder for GPU frame traces (recorded with `bind_gpu_trace`); empty turns recording off |
-| `wet_fps60_unlock` | `true` | `false` | Ported xenia-canary "60 FPS" patch; can affect physics/animation timing |
+| `wet_target_fps` | `60` | `60` | Frame-rate cap: `30` (console), `60`, `100`, `120`, `144` (range 30-240). Sets `guest_vblank_rate` and the present interval (2 vblanks at 30, 1 above); needs `vsync = true`. Restart after changing it. `wet_fps60_unlock` (legacy toggle) is read only when this key is absent: `false` means 30. |
 | `wet_skip_intro` | `true` | `false` | Skip the startup Bethesda, A2M, legal and VariousLogos movies. Preserves boot checks and story/level movies. Restart after changing it. Hook in [`src/platform/skip_intro.cpp`](../src/platform/skip_intro.cpp); also available as **Skip intro** on the launcher's Game page. |
 | `wet_disable_motion_blur` | `false` | `false` | Disable motion blur |
 | `wet_disable_depth_of_field` | `false` | `false` | Disable depth of field |
 | `wet_disable_shaky_camera` | `false` | `false` | Disable shaky camera + film effect |
-| `wet_match_display_refresh` | `true` | `false` | Guest video mode at the primary monitor's refresh rate instead of `video_mode_refresh_rate` (60 Hz). Paces frames only with `vsync = true`; Windows only; see [`src/render/display_refresh.cpp`](../src/render/display_refresh.cpp). Restart after changing it. |
-| `wet_gpu_wait_mode` | `2` | `1` | Render thread wait for the GPU: `0` busy spin, `1` yield, `2` sleep 200 µs |
+| `wet_match_display_refresh` | `true` | `false` | Guest video mode at the primary monitor's refresh rate instead of `video_mode_refresh_rate` (60 Hz). Only changes the rate reported to the game; pacing comes from `wet_target_fps`. Windows only; see [`src/render/display_refresh.cpp`](../src/render/display_refresh.cpp). Restart after changing it. |
+| `wet_gpu_wait_mode` | `1` | `1` | Render thread wait for the GPU: `0` busy spin, `1` yield, `2` sleep 200 µs, `3` 64 CPU pauses (stays on the core, sees the free space soonest) |
 | `user_language` | `1` | `1` | Game language: `1` English, `3` German, `4` French, `5` Spanish, `6` Italian. SDK cvar, returned to the game by `ExGetXConfigSetting`; [`src/platform/language_hook.cpp`](../src/platform/language_hook.cpp) forces anything not on the disc back to English. Restart after changing it. |
 
 Unknown keys (not defined by the SDK or the title in this build) are ignored with a `Config: unknown cvar` warning in the log. A line that is not valid TOML makes the loader skip the whole file (`Failed to parse config` in the log).

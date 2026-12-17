@@ -285,11 +285,9 @@ namespace wet::engine::scene
     if (!Enabled() || !object)
       return;
     std::lock_guard lock(mutex);
-    // Scaleform's D3D creation wrappers are sub_831ADB10 / sub_831ADB58.
     // CreateShader calls InitializeShader internally: the outer call comes
     // last and supplies the Scaleform provenance.
-    hud_shaders[object] = pixel ? (caller >= 0x831ADB58 && caller < 0x831ADBA0)
-                                : (caller >= 0x831ADB10 && caller < 0x831ADB58);
+    hud_shaders[object] = ScaleformShaderCaller(pixel, caller);
   }
   void OnCameraBegin(const void *context, uint32_t address)
   {

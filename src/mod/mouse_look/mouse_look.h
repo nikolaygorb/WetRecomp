@@ -4,8 +4,8 @@
 // then runs through its stick filter (sensitivity, response curve) and turn speed. While the
 // look hooks run, MouseLook takes the mouse from mnk (rex::input::mnk::SetMouseLookActive
 // (false)), locks the pointer itself and hands the raw motion to the hooks as an angle. When
-// the hooks stop running (menus, cutscenes, turrets) a watchdog gives the mouse back to mnk,
-// so the emulated stick takes over there.
+// the hooks stop running, a watchdog gives the mouse back to mnk. Scaleform
+// menus can keep the cursor free for mouse navigation.
 #pragma once
 
 #include <rex/ui/window.h>
@@ -48,9 +48,14 @@ namespace wet::mouse
     // cannot reach the overlay to make it want the mouse.
     void Attach(rex::ui::Window *window, rex::ui::ImGuiDrawer *imgui = nullptr,
                 std::function<bool()> overlay_open = nullptr);
+    void Detach();
 
     // wet_mouse_look is on. Cheap; lets a hook skip its own work.
     bool Enabled() const;
+
+    bool RefreshMenuPointer();
+    void ReleaseMenuPointer();
+    bool RefreshOverlayOnUiThread();
 
     // Called by the look hook once per camera update (guest thread). Drives the
     // hand-over from mnk and returns the mouse turn since the last call, or
@@ -67,7 +72,7 @@ namespace wet::mouse
     // rex::ui::WindowListener
     void OnLostFocus(rex::ui::UISetupEvent &) override;
     void OnGotFocus(rex::ui::UISetupEvent &) override;
-    void OnClosing(rex::ui::UIEvent &) override;
+    void OnDestroying(rex::ui::UIEvent &) override { Detach(); }
 
   private:
     MouseLook() = default;
@@ -88,7 +93,8 @@ namespace wet::mouse
     UiTask BeginReleaseLocked();
     UiTask BeginEngageLocked();
     Turn TakeTurnLocked();
-    bool OverlayWantsMouse() const;
+    void SetMnkMouseLocked();
+    void SampleOverlayLocked();
 
     // Call without mu_ held.
     void Post(UiTask task);
@@ -103,11 +109,15 @@ namespace wet::mouse
     mutable std::mutex mu_;
     Phase phase_ = Phase::kIdle;
     bool has_focus_ = true;
+    bool overlay_wants_mouse_ = false;
+    bool cursor_visible_ = true;
+    bool overlay_sample_pending_ = false;
     // Set by the UI-thread engage task
     bool captured_ = false;
     rex::ui::Window::CursorVisibility saved_cursor_ = rex::ui::Window::CursorVisibility::kVisible;
     Clock::time_point handoff_since_{};
     Clock::time_point last_consume_{};
+    Clock::time_point menu_pointer_until_{};
     Clock::time_point last_motion_{};
 
     double pending_dx_ = 0.0;

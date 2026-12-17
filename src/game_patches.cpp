@@ -5,8 +5,13 @@
 // writing those bytes changes nothing. Each patch is a [[midasm_hook]] in
 // patches.toml instead: the hook runs right after the original instruction
 // and leaves the state the patched instruction would have left.
+#include <algorithm>
+#include <atomic>
 #include <bit>
 #include <cstdint>
+#include <string>
+
+#include "game_patches.h"
 
 #include <rex/cvar.h>
 #include <rex/memory/utils.h>
@@ -14,7 +19,14 @@
 #include <rex/system/kernel_state.h>
 #include <rex/system/xmemory.h>
 
-REXCVAR_DEFINE_BOOL(wet_fps60_unlock, false, "Gameplay", "Unlock 60 FPS");
+REXCVAR_DEFINE_BOOL(wet_fps60_unlock, false, "Gameplay",
+                    "Legacy frame-rate setting, used only when wet_target_fps is absent")
+    .lifecycle(rex::cvar::Lifecycle::kInitOnly);
+
+REXCVAR_DEFINE_INT32(wet_target_fps, wet::kDefaultFps, "Gameplay",
+                     "Frame-rate cap (30 = console). Paces through the guest vblank; needs vsync")
+    .range(wet::kConsoleFps, wet::kMaxFps)
+    .lifecycle(rex::cvar::Lifecycle::kInitOnly);
 
 REXCVAR_DEFINE_BOOL(wet_disable_motion_blur, false, "Graphics",
                     "Disable motion blur");
@@ -31,12 +43,36 @@ namespace
   {
     return rex::system::kernel_memory()->TranslateVirtual(address);
   }
+
+  std::atomic<int32_t> target_fps{wet::kDefaultFps};
+
+  void UpdateFrameRate()
+  {
+    const auto fps = std::clamp(REXCVAR_GET(wet_target_fps), wet::kConsoleFps, wet::kMaxFps);
+    // The console's 30 FPS mode presents every other 60 Hz vblank; other rates every vblank.
+    const auto vblank_rate = fps == wet::kConsoleFps ? 2 * fps : fps;
+    rex::cvar::SetFlagByName("guest_vblank_rate", std::to_string(vblank_rate));
+    target_fps.store(fps, std::memory_order_relaxed);
+  }
 } // namespace
 
-// 0x83066E64: li r11,2 -> li r11,1. Present interval 2 vblanks becomes 1.
+namespace wet
+{
+  void InitializeFrameRate()
+  {
+    if (rex::cvar::GetFlagSource("wet_target_fps") == rex::cvar::Source::kDefault &&
+        !REXCVAR_GET(wet_fps60_unlock))
+    {
+      rex::cvar::SetFlagByName("wet_target_fps", std::to_string(kConsoleFps));
+    }
+    UpdateFrameRate();
+  }
+} // namespace wet
+
+// 0x83066E64: li r11,2 -> li r11,1. Present interval 2 vblanks becomes 1 above 30 FPS.
 void WetFps60Hook(PPCRegister &r11)
 {
-  if (REXCVAR_GET(wet_fps60_unlock))
+  if (target_fps.load(std::memory_order_relaxed) > wet::kConsoleFps)
     r11.u64 = 1;
 }
 

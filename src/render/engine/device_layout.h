@@ -21,6 +21,22 @@ namespace wet::engine
   inline constexpr uint32_t kCameraView = 512, kCameraViewProjection = 576;
   inline constexpr uint32_t kCameraBytes = 640;
   inline constexpr uint32_t kRenderSimulationTime = 0x83501288;
+  // PA_CL_VPORT_XSCALE / XOFFSET as SetViewport (83062D50) computes them, and their dirty bits.
+  inline constexpr uint32_t kViewportXScale = 10504, kViewportXOffset = 10508;
+  inline constexpr uint32_t kDirtyLow = 20, kViewportDirty = 0x07E00000;
+  // The bound surfaces SetViewport clips to; with tiling flag 0x10, the size at kTiledSize.
+  inline constexpr uint32_t kColorSurface = 12448, kDepthSurface = 12464, kTiledSize = 13188;
+
+  // Scaleform's shader creation: the HUD renderer (hud::A2MRendererXbox360Impl) creates its
+  // vertex shaders in sub_82C7A108 / sub_82C7A088; its pixel shaders are shared with other
+  // systems, so its draws are told by the vertex shader. The stock GRendererXbox360Impl creates
+  // both in sub_82D739B0 / sub_82D73AC0.
+  inline constexpr bool ScaleformShaderCaller(bool pixel, uint32_t caller)
+  {
+    return pixel ? caller >= 0x82D73AC0 && caller < 0x82D73C60
+                 : (caller >= 0x82C7A088 && caller < 0x82C7A220) ||
+                       (caller >= 0x82D739B0 && caller < 0x82D73AC0);
+  }
 
   inline uint32_t Be32(const uint8_t *p)
   {

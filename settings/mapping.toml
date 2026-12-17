@@ -33,9 +33,12 @@ mnk_mode = true
 mnk_mouse = true
 mnk_sensitivity = 1.0
 
+# Left click selects, right click goes back, and the wheel moves the selection.
+wet_mouse_menu_pointer = true
+
 # Native mouse look (src/mod/mouse_look/hook.cpp): the mouse turns the third-person
 # camera directly - 1:1, without the stick response curve and turn speed, and
-# not slowed down by slow motion. Elsewhere (menus, turrets) the mouse falls
+# not slowed down by slow motion. Elsewhere (for example turrets) the mouse falls
 # back to the emulated right stick above (mnk_sensitivity). The in-game invert
 # options apply to it as they do to the stick.
 wet_mouse_look = true

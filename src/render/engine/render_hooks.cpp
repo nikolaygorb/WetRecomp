@@ -1,6 +1,7 @@
 #include "engine.h"
 #include "device_layout.h"
 #include "scene_probe.h"
+#include "../aspect_ratio.h"
 
 #include <array>
 #include <rex/hook.h>
@@ -86,13 +87,15 @@ namespace wet::engine
   }
 } // namespace wet::engine
 
-#define WET_SCENE_DRAW(symbol)                                                                     \
+#define WET_SCENE_DRAW(symbol, vertices)                                                           \
   REX_HOOK_RAW(symbol)                                                                             \
   {                                                                                                \
     const uint32_t device = ctx.r3.u32;                                                            \
     const auto *outer = draw_wrapper;                                                              \
     const bool active = scene::Active() && outer != &ctx;                                          \
     draw_wrapper = &ctx;                                                                           \
+    if (outer != &ctx)                                                                             \
+      wet::aspect::BeforeDraw(base, device, vertices);                                             \
     if (active)                                                                                    \
       scene::BeforeDraw(&ctx, device);                                                             \
     __imp__##symbol(ctx, base);                                                                    \
@@ -100,15 +103,21 @@ namespace wet::engine
       scene::AfterDraw(&ctx, device);                                                              \
     draw_wrapper = outer;                                                                          \
   }
-WET_SCENE_DRAW(sub_8305D9F0) // DrawVertices.
-WET_SCENE_DRAW(sub_8305DDE0) // DrawIndexedVertices.
-WET_SCENE_DRAW(sub_8305D3F0) // DrawVerticesUP (copies data and commits the cursor).
-WET_SCENE_DRAW(sub_8305D950) // DrawIndexedVerticesUP.
+WET_SCENE_DRAW(sub_8305D9F0, {}) // DrawVertices.
+WET_SCENE_DRAW(sub_8305DDE0, {}) // DrawIndexedVertices.
+// DrawVerticesUP(device, type, count, data, stride): copies data and commits the cursor.
+WET_SCENE_DRAW(sub_8305D3F0, (wet::aspect::Vertices{ctx.r6.u32, 0, ctx.r5.u32, ctx.r7.u32}))
+// DrawIndexedVerticesUP(device, type, min_index, vertex_count, index_count, indices, format,
+// data), the stride the 9th argument in the caller's frame.
+WET_SCENE_DRAW(sub_8305D950, (wet::aspect::Vertices{ctx.r10.u32, ctx.r5.u32, ctx.r6.u32,
+                                                     wet::engine::Be32(base + ctx.r1.u32 + 84)}))
 #undef WET_SCENE_DRAW
 
 #define WET_SCENE_BEGIN(symbol)                                                                    \
   REX_HOOK_RAW(symbol)                                                                             \
   {                                                                                                \
+    if (draw_wrapper != &ctx)                                                                      \
+      wet::aspect::BeforeDraw(base, ctx.r3.u32);                                                   \
     if (scene::Active() && draw_wrapper != &ctx)                                                   \
       scene::BeforeDraw(&ctx, ctx.r3.u32);                                                         \
     __imp__##symbol(ctx, base);                                                                    \
@@ -130,6 +139,7 @@ REX_HOOK_RAW(sub_8305CF48) // EndVertices / EndIndexedVertices.
   {                                                                                                \
     const uint32_t caller = uint32_t(ctx.lr);                                                      \
     __imp__##symbol(ctx, base);                                                                    \
+    wet::aspect::OnCreateShader(pixel, ctx.r3.u32, caller);                                        \
     if (scene::Enabled())                                                                          \
       scene::OnCreateShader(pixel, ctx.r3.u32, caller);                                            \
   }
@@ -145,6 +155,7 @@ WET_CREATE_SHADER(sub_830585D0, true)
   {                                                                                                \
     const uint32_t object = ctx.r3.u32, caller = uint32_t(ctx.lr);                                 \
     __imp__##symbol(ctx, base);                                                                    \
+    wet::aspect::OnCreateShader(pixel, object, caller);                                            \
     if (scene::Enabled())                                                                          \
       scene::OnCreateShader(pixel, object, caller);                                                \
   }
@@ -199,6 +210,7 @@ REX_HOOK_RAW(sub_830671B0) // D3D Swap.
   const uint32_t device = ctx.r3.u32;
   if (scene::Active())
     scene::BeforeSwap(device);
+  wet::aspect::BeforeSwap();
   __imp__sub_830671B0(ctx, base);
   if (scene::Enabled())
     scene::OnSwap(device);

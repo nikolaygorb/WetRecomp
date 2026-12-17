@@ -11,12 +11,12 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 REXCVAR_DEFINE_BOOL(wet_mouse_look, true, "Mouse",
                     "Native mouse look: mouse motion turns the third-person camera directly "
-                    "(1:1, no stick response curve or turn speed) instead of emulating the "
-                    "right stick. Where the camera hook does not run (menus, turrets) the "
-                    "stick emulation stays in charge. Needs mnk_mode and mnk_mouse")
+                    "(1:1, no stick response curve or turn speed). Turrets use stick emulation. "
+                    "Needs mnk_mode and mnk_mouse")
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 REXCVAR_DEFINE_DOUBLE(wet_mouse_sensitivity, 2.0, "Mouse",
                       "Mouse look sensitivity: camera turn per mouse count = 0.022 deg x this "
@@ -39,7 +39,7 @@ namespace wet::mouse
     // state: menu, cutscene, turret...) the pointer must not stay hidden and
     // locked with nothing consuming its motion.
     constexpr std::chrono::milliseconds kConsumerTimeout{300};
-    constexpr std::chrono::milliseconds kWatchdogPeriod{100};
+    constexpr std::chrono::milliseconds kWatchdogPeriod{33};
 
     // After asking mnk to let go: never engage before the short one (a capture
     // update may already be queued on its side), and stop waiting for it to
@@ -94,6 +94,8 @@ namespace wet::mouse
       // Assumed focused until told otherwise, like the mnk driver does: the
       // window may not report its state yet and a focus event may never come.
       has_focus_ = true;
+      watchdog_stop_ = false;
+      SampleOverlayLocked();
     }
     window->AddInputListener(this, 0);
     window->AddListener(this);
@@ -103,6 +105,35 @@ namespace wet::mouse
   bool MouseLook::Enabled() const
   {
     return REXCVAR_GET(wet_mouse_look);
+  }
+
+  bool MouseLook::RefreshMenuPointer()
+  {
+    UiTask task;
+    {
+      std::lock_guard lock(mu_);
+      if (!window_ || !has_focus_ || overlay_wants_mouse_)
+        return false;
+      menu_pointer_until_ = Clock::now() + kConsumerTimeout;
+      task = BeginReleaseLocked();
+      SetMnkMouseLocked();
+    }
+    Post(std::move(task));
+    return true;
+  }
+
+  void MouseLook::ReleaseMenuPointer()
+  {
+    std::lock_guard lock(mu_);
+    if (menu_pointer_until_ == Clock::time_point{})
+      return;
+    menu_pointer_until_ = {};
+    SetMnkMouseLocked();
+  }
+
+  void MouseLook::SetMnkMouseLocked()
+  {
+    rex::input::mnk::SetMouseLookActive(phase_ == Phase::kIdle && menu_pointer_until_ == Clock::time_point{});
   }
 
   bool MouseLook::Moving(std::chrono::milliseconds window) const
@@ -133,6 +164,8 @@ namespace wet::mouse
       std::lock_guard lock(mu_);
       has_focus_ = false;
       task = BeginReleaseLocked();
+      menu_pointer_until_ = {};
+      SetMnkMouseLocked();
     }
     Post(std::move(task));
   }
@@ -143,30 +176,55 @@ namespace wet::mouse
     has_focus_ = true;
   }
 
-  void MouseLook::OnClosing(rex::ui::UIEvent &)
+  void MouseLook::Detach()
   {
-    bool give_back = false;
+    rex::ui::Window *window;
+    bool captured;
+    rex::ui::Window::CursorVisibility cursor;
     {
       std::lock_guard lock(mu_);
-      // The window is going away with its capture; nothing to undo on it, only
-      // the mnk driver to hand the mouse back to.
-      give_back = phase_ != Phase::kIdle;
+      window = std::exchange(window_, nullptr);
+      if (!window)
+        return;
+      captured = std::exchange(captured_, false);
+      cursor = saved_cursor_;
       phase_ = Phase::kIdle;
-      captured_ = false;
-      window_ = nullptr;
+      menu_pointer_until_ = {};
       ui_ = nullptr;
+      imgui_ = nullptr;
+      overlay_open_ = {};
+      overlay_wants_mouse_ = false;
       watchdog_stop_ = true;
+      SetMnkMouseLocked();
     }
     watchdog_cv_.notify_all();
-    if (give_back)
+    if (watchdog_.joinable())
+      watchdog_.join();
+    window->RemoveInputListener(this);
+    window->RemoveListener(this);
+    if (captured)
     {
-      rex::input::mnk::SetMouseLookActive(true);
+      window->SetRelativeMouseMode(false);
+      window->ReleaseMouse();
+      window->SetCursorVisibility(cursor);
     }
   }
 
-  bool MouseLook::OverlayWantsMouse() const
+  bool MouseLook::RefreshOverlayOnUiThread()
   {
-    return (overlay_open_ && overlay_open_()) || (imgui_ && imgui_->GetIO().WantCaptureMouse);
+    std::lock_guard lock(mu_);
+    SampleOverlayLocked();
+    return overlay_wants_mouse_;
+  }
+
+  void MouseLook::SampleOverlayLocked()
+  {
+    if (!window_)
+      return;
+    // Both the app's overlay pointers and ImGui belong to the UI thread.
+    overlay_wants_mouse_ = (overlay_open_ && overlay_open_()) ||
+                           (imgui_ && imgui_->GetIO().WantCaptureMouse);
+    cursor_visible_ = window_->GetCursorVisibility() != rex::ui::Window::CursorVisibility::kHidden;
   }
 
   MouseLook::UiTask MouseLook::BeginEngageLocked()
@@ -180,6 +238,13 @@ namespace wet::mouse
         if (phase_ != Phase::kEngaging)
         {
           return; // released again before this ran
+        }
+        SampleOverlayLocked();
+        if (overlay_wants_mouse_)
+        {
+          phase_ = Phase::kIdle;
+          SetMnkMouseLocked();
+          return;
         }
         window = window_;
       }
@@ -242,9 +307,8 @@ namespace wet::mouse
         captured_ = false;
         pending_dx_ = pending_dy_ = 0.0;
         phase_ = Phase::kIdle;
+        SetMnkMouseLocked();
       }
-      // Only now: mnk re-captures on its next poll, after the pointer is free.
-      rex::input::mnk::SetMouseLookActive(true);
     };
   }
 
@@ -269,8 +333,9 @@ namespace wet::mouse
       std::lock_guard lock(mu_);
       phase_ = Phase::kIdle;
       captured_ = false;
+      menu_pointer_until_ = {};
+      SetMnkMouseLocked();
     }
-    rex::input::mnk::SetMouseLookActive(true);
   }
 
   void MouseLook::WatchdogLoop()
@@ -282,6 +347,25 @@ namespace wet::mouse
       if (watchdog_stop_)
       {
         break;
+      }
+      if (menu_pointer_until_ != Clock::time_point{} && Clock::now() >= menu_pointer_until_)
+      {
+        menu_pointer_until_ = {};
+        SetMnkMouseLocked();
+      }
+      if (ui_ && has_focus_ && !overlay_sample_pending_)
+      {
+        auto *ui = ui_;
+        overlay_sample_pending_ = true;
+        lock.unlock();
+        const bool posted = ui->CallInUIThreadDeferred([this] {
+          std::lock_guard lock(mu_);
+          overlay_sample_pending_ = false;
+          SampleOverlayLocked();
+        });
+        lock.lock();
+        if (!posted)
+          overlay_sample_pending_ = false;
       }
       if (phase_ != Phase::kIdle && phase_ != Phase::kReleasing &&
           Clock::now() - last_consume_ > kConsumerTimeout)
@@ -304,7 +388,8 @@ namespace wet::mouse
       last_consume_ = now;
 
       const bool want =
-          REXCVAR_GET(wet_mouse_look) && window_ && has_focus_ && !OverlayWantsMouse();
+          REXCVAR_GET(wet_mouse_look) && window_ && has_focus_ &&
+          menu_pointer_until_ == Clock::time_point{} && !overlay_wants_mouse_;
       if (!want)
       {
         task = BeginReleaseLocked();
@@ -324,9 +409,7 @@ namespace wet::mouse
         case Phase::kHandoff:
         {
           const auto waited = now - handoff_since_;
-          const bool mnk_let_go =
-              window_->GetCursorVisibility() != rex::ui::Window::CursorVisibility::kHidden;
-          if (waited >= kHandoffMin && (mnk_let_go || waited >= kHandoffMax))
+          if (waited >= kHandoffMin && (cursor_visible_ || waited >= kHandoffMax))
           {
             task = BeginEngageLocked();
           }

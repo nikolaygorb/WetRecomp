@@ -16,6 +16,9 @@ The game's physics is fixed for frame rates above the console's 30 FPS: bodies a
 
 - **Field of view slider**: press **F6** in game to widen or narrow the view (75–220% of the original). Cutscenes keep their original framing. Use Save to config in the F4 Settings overlay to keep the value.
 - **Mouse look**: the mouse turns the camera directly, with adjustable sensitivity and inversion in `settings/mapping.toml`.
+- **Mouse in menus**: in the main and pause menus, left-click selects, right-click goes back, and the wheel scrolls lists and turns the main menu carousel.
+- **PC Settings menu**: **Options > PC Settings** in the main or pause menu edits game, controls (key bindings), graphics and display settings from inside the game; screen mode applies at once, most other changes after a restart. See [`settings/README.md`](settings/README.md#in-game-pc-settings).
+- **Ultrawide**: `display_aspect` (`auto` by default) shows more at the sides on 21:9 and 32:9 screens in gameplay and cutscenes. The HUD, menus, movies and loading screens stay 16:9 in the centre. See [`settings/README.md`](settings/README.md).
 
 ## Project completion
 

@@ -31,9 +31,24 @@ set(WETRECOMP_SOURCES
     src/main.cpp
     src/game_patches.cpp
     src/hud/swf_image.cpp
+    src/menu/exit_game.cpp
+    src/menu/scaleform/external_interface.cpp
+    src/menu/scaleform/movie.cpp
+    src/menu/scaleform/pointer.cpp
+    src/menu/scaleform/resource_file.cpp
+    src/settings/availability.cpp
+    src/settings/catalog.cpp
+    src/settings/config_transaction.cpp
+    src/settings/input/capture.cpp
+    src/settings/session.cpp
+    src/settings/persistence.cpp
+    ${REXSDK_DIR}/src/launcher/launcher_manifest.cpp
+    ${REXSDK_DIR}/src/launcher/launcher_bindings.cpp
+    ${REXSDK_DIR}/src/launcher/launcher_settings.cpp
     src/diagnostics/issue_lifetimes.cpp
     src/physics/broadphase_pairs.cpp
     src/physics/havok_timing.cpp
+    src/render/aspect_ratio.cpp
     src/render/display_refresh.cpp
     src/render/graphics_backend.cpp
     src/render/gpu_wait_hook.cpp
@@ -65,6 +80,10 @@ endif()
 # GPU_PLUGINS xenos required for xenos rendering; without it rexgpu-xenosd.dll
 # isn't staged next to the exe and the runtime fails to find the GPU plugin.
 rexglue_setup_target(wetrecomp GPU_PLUGINS xenos native)
+target_include_directories(wetrecomp PRIVATE
+    "${REXSDK_DIR}/thirdparty/stb"
+    "${REXSDK_DIR}/thirdparty/renderdoc"
+    "${REXSDK_DIR}/src")
 
 rexglue_add_launcher(wetrecomp ICON_RC src/wetrecomp.rc)
 

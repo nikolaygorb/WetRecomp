@@ -7,6 +7,7 @@
 #include <rex/ppc/context.h>
 
 #include "fov.h"
+#include "render/aspect_ratio.h"
 
 REXCVAR_DEFINE_DOUBLE(wet_fov_scale, 1.0, "Gameplay",
                       "Field of view: the gameplay camera's view width and height times this "
@@ -39,6 +40,8 @@ namespace wet::fov
 
 REX_HOOK_RAW(sub_82D36550)
 {
+  ctx.f3.f64 = wet::aspect::WidenAspect(ctx.f3.f64);
+
   if (uint32_t(ctx.lr) == kGameplayCameraReturn)
   {
     const double focal = ctx.f1.f64, film = ctx.f2.f64, aspect = ctx.f3.f64;

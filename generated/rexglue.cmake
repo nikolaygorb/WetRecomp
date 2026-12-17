@@ -112,6 +112,11 @@ if(REXGLUE_RECOMP_PGO)
         list(APPEND REXGLUE_RECOMP_OPTIONS "-fprofile-instr-generate=${_rexglue_recomp_pgo_file}")
         list(APPEND REXGLUE_RECOMP_LINK_OPTIONS "-fprofile-instr-generate=${_rexglue_recomp_pgo_file}")
         list(APPEND REXGLUE_RECOMP_HOST_DEFINITIONS REXGLUE_RECOMP_PGO_GENERATE=1)
+        # The SDK's REXGLUE_PGO_ATOMIC_COUNTERS: counts of loops several threads
+        # run at once are exact (analysis sessions; slower game).
+        if(REXGLUE_PGO_ATOMIC_COUNTERS)
+            list(APPEND REXGLUE_RECOMP_OPTIONS -fprofile-update=atomic)
+        endif()
     else()
         if(NOT EXISTS "${REXGLUE_RECOMP_PGO}")
             message(FATAL_ERROR "REXGLUE_RECOMP_PGO: no profile at ${REXGLUE_RECOMP_PGO}")
