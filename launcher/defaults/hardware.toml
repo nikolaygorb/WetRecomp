@@ -57,6 +57,9 @@ store_shaders = true
 present_letterbox = true
 display_aspect = "auto"
 
+audio_maxqframes = 16
+kernel_time_critical_threads = true
+
 d3d12_adapter = -1
 d3d12_allow_variable_refresh_rate_and_tearing = true
 d3d12_bindless = true
