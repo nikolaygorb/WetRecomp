@@ -72,7 +72,6 @@ d3d12_readback_resolve = false
 
 vulkan_device = -1
 vulkan_log_debug_messages = false
-vulkan_allow_present_mode_immediate = false
 vulkan_allow_present_mode_fifo_relaxed = false
 vulkan_allow_present_mode_mailbox = true
 vulkan_async_skip_incomplete_frames = false

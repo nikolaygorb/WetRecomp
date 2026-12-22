@@ -51,6 +51,8 @@ wet_mouse_invert_y = false
 # Keyboard bindings (X, Y and the triggers differ from the SDK defaults)
 # ─────────────────────────────────────────────────────────────
 # Format: comma-separated list of keys, optional modifiers (Shift+, Ctrl+, Alt+)
+# Shift, Control and Alt are either side; LShift, RShift, LCtrl, RCtrl, LAlt, RAlt one side (not before a +)
+# Numpad: Numpad0 ... Numpad9, NumpadPeriod, NumpadPlus, NumpadMinus, NumpadStar, NumpadSlash
 # Mouse buttons: LMB, RMB, MMB, MB4, MB5 (side buttons); wheel: WheelUp, WheelDown
 
 # Controller buttons
