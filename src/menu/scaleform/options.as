@@ -143,6 +143,7 @@ function wetInstallOptions(screenClass, pause)
    wetOptions.suspendScreen = function()
    {
       this.wetCancelBinding();
+      this.wetCancelCompare();
       this.wetCancelTransition();
       this.wetOriginalSuspend();
    };
@@ -150,6 +151,7 @@ function wetInstallOptions(screenClass, pause)
    wetOptions.onUnload = function()
    {
       this.wetCancelBinding();
+      this.wetCancelCompare();
       this.wetCancelTransition();
       if (this.wetOriginalUnload != undefined)
          this.wetOriginalUnload();
@@ -246,8 +248,9 @@ function wetInstallOptions(screenClass, pause)
       this.wetReadRows();
       var captions = [];
       var types = [];
-      this.wetPageSize = section == "Controls" ? 3 : 4;
-      this.wetBindingButton = -1;
+      var action = section == "Controls" ? "KEY BINDINGS" : section == "Graphics" ? "COMPARE GRAPHICS" : undefined;
+      this.wetPageSize = action != undefined ? 3 : 4;
+      this.wetActionButton = -1;
       var end = Math.min(this.wetRows.length, offset + this.wetPageSize);
       for (var index = offset; index < end; index++)
       {
@@ -256,10 +259,10 @@ function wetInstallOptions(screenClass, pause)
          types.push(row[1] == "t" ? "OnOffButton_mc" : row[1] == "s" ? "TenStepsButton_mc" : "MenuButton_mc");
       }
       this.wetVisibleRows = captions.length;
-      if (section == "Controls")
+      if (action != undefined)
       {
-         this.wetBindingButton = captions.length;
-         captions.push("KEY BINDINGS");
+         this.wetActionButton = captions.length;
+         captions.push(action);
          types.push("MenuButton_mc");
       }
       if (this.wetRows.length > this.wetPageSize)
@@ -340,6 +343,8 @@ function wetInstallOptions(screenClass, pause)
          if (row[5].length > 0)
             status = row[5];
       }
+      else if (index == this.wetActionButton && this.wetPage == "Graphics" && !this.wetPauseOptions)
+         status = "PAUSE A MISSION TO COMPARE";
       this.wetTitleField().text = status;
       this.wetFitText(this.wetTitleField(),290);
    };
@@ -394,8 +399,11 @@ function wetInstallOptions(screenClass, pause)
       }
       if (this.wetPage == "CAPTURE" || this.wetPage == "BIND ACTIONS")
          this.wetSelectBinding(index);
-      else if (this.wetPage == "Controls" && index == this.wetBindingButton)
-         this.wetShowSection("Bindings",0);
+      else if (index == this.wetActionButton)
+      {
+         if (this.wetPage == "Controls") this.wetShowSection("Bindings",0);
+         else this.wetCompare();
+      }
       else if (index < this.wetVisibleRows)
       {
          if (this.wetPage == "Bindings") this.wetBindingActions(index);

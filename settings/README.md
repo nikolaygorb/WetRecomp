@@ -25,8 +25,17 @@ goes back, and the wheel moves through the list or rotates the main menu carouse
 Set `wet_mouse_menu_pointer = false` in `mapping.toml` to turn off menu mouse input.
 
 Open **Options > PC Settings** from the main menu or pause menu with the Native renderer and both valid config files present.
-**Apply** saves changes to the corresponding file. Screen mode takes effect immediately;
-other changes need a game restart so the renderer and input threads start with the new settings.
+**Apply** saves changes to the corresponding file. Screen mode, aspect ratio, picture
+fit, texture filtering, upscaler, upscaler mode, depth of field and key bindings take effect
+immediately; other changes need a game restart. If the game started with the upscaler and frame
+generation off, restart after turning the upscaler on: until then moving characters may smear.
+
+**Graphics > Compare Graphics** in the pause menu shows the paused scene, without the menu and
+its red filter, with the live value on the left and another value on the right. It compares texture filtering, the upscaler, its mode (with an
+upscaler applied, at a scale above 1×) and depth of field. Change a setting first to preview that value.
+Drag the divider or use Left/Right; Up/Down picks the setting, Q/E or LB/RB the value. **R / X** takes
+the value before, **Enter / A** the one after, **Esc / B / right-click** leaves the setting as it was.
+Select **Apply** to save. The first start of an upscaler can take a while.
 
 **Controls > Key Bindings** edits keyboard and mouse assignments, not physical gamepad buttons.
 Select **Replace**, **Add**, or **Clear**. To capture a key or button, press and release it;

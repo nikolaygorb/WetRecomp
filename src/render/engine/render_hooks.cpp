@@ -2,8 +2,10 @@
 #include "device_layout.h"
 #include "scene_probe.h"
 #include "../aspect_ratio.h"
+#include "../../settings/compare/comparison.h"
 
 #include <array>
+#include <rex/graphics/title_shader.h>
 #include <rex/hook.h>
 #include <rex/logging.h>
 #include <rex/memory.h>
@@ -20,6 +22,7 @@ REX_EXTERN(__imp__sub_830585D0);
 REX_EXTERN(__imp__sub_83058700);
 REX_EXTERN(__imp__sub_83056AD0);
 REX_EXTERN(__imp__sub_82ADE3E8);
+REX_EXTERN(__imp__sub_82AE1E30);
 REX_EXTERN(__imp__sub_82CADBD0);
 REX_EXTERN(__imp__sub_82CB5A20);
 REX_EXTERN(__imp__sub_82CB4DD8);
@@ -54,6 +57,7 @@ namespace
       {0x83058700u, {0x7D8802A6u, 0x48162535u, 0x9421FF60u}}, // InitializeVertexShader
       {0x83056AD0u, {0x39600000u, 0x39400007u, 0xF9630000u}}, // InitializePixelShader
       {0x82ADE3E8u, {0x7D8802A6u, 0x9181FFF8u, 0xFBE1FFF0u}}, // GUI render-thread callback
+      {0x82AE1E30u, {0x7D8802A6u, 0x486D8E19u, 0x9421FF90u}}, // GUIRenderer::Render
       {0x82CADBD0u, {0x7D8802A6u, 0x9181FFF8u, 0xFBC1FFE8u}}, // GraphicsCamera_BeginOnRenderThread
       {0x82CB5A20u, {0x7D8802A6u, 0x9181FFF8u, 0xFBC1FFE8u}}, // GraphicsCamera_EndOnRenderThread
       {0x82CB4DD8u, {0x7D8802A6u, 0x48505E59u, 0xDBE1FFA8u}}, // AA/DoF post chain
@@ -154,6 +158,7 @@ WET_CREATE_SHADER(sub_830585D0, true)
   REX_HOOK_RAW(symbol)                                                                             \
   {                                                                                                \
     const uint32_t object = ctx.r3.u32, caller = uint32_t(ctx.lr);                                 \
+    rex::graphics::title::OnShaderInitialized(pixel, object, ctx.r4.u32);                          \
     __imp__##symbol(ctx, base);                                                                    \
     wet::aspect::OnCreateShader(pixel, object, caller);                                            \
     if (scene::Enabled())                                                                          \
@@ -172,6 +177,14 @@ REX_HOOK_RAW(sub_82ADE3E8)
   __imp__sub_82ADE3E8(ctx, base);
   if (gui)
     scene::OnGuiEnd(&ctx);
+}
+
+// Skipped as a whole, as the game does for a view without GUI. The callback above can't be:
+// it reads its arguments off the render command stream.
+REX_HOOK_RAW(sub_82AE1E30)
+{
+  if (!wet::settings::comparison::Active())
+    __imp__sub_82AE1E30(ctx, base);
 }
 
 REX_HOOK_RAW(sub_82CADBD0) // GraphicsCamera_BeginOnRenderThread (camera, clear).
@@ -212,6 +225,7 @@ REX_HOOK_RAW(sub_830671B0) // D3D Swap.
     scene::BeforeSwap(device);
   wet::aspect::BeforeSwap();
   __imp__sub_830671B0(ctx, base);
+  wet::settings::comparison::OnSwap();
   if (scene::Enabled())
     scene::OnSwap(device);
 }

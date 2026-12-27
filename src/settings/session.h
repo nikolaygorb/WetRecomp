@@ -30,12 +30,14 @@ namespace wet::settings
     void Discard();
     std::string Page(std::string_view page) const;
     void Move(std::string_view page, size_t index, int direction);
+    const std::vector<Entry> &Entries() const { return entries_; }
+    bool Enabled(const Entry &entry) const;
+    void Select(std::string_view key, std::string_view value);
     bool CanEditBinding(size_t index) const;
     bool SetBinding(size_t index, std::string_view key, bool append);
     const std::string &Status() const { return status_; }
 
   private:
-    bool Enabled(const Entry &entry) const;
     std::string_view UnavailableReason(const Entry &entry) const;
     bool Matches(const rex::launcher::Condition &condition) const;
     std::string Describe(const Entry &entry) const;

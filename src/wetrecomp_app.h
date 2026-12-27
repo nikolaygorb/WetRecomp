@@ -18,6 +18,7 @@
 #include "menu/exit_game.h"
 #include "menu/scaleform/movie.h"
 #include "menu/scaleform/pointer.h"
+#include "settings/compare/comparison.h"
 #include "settings/input/capture.h"
 #include "mod/fov/fov.h"
 #include "mod/mouse_look/mouse_look.h"
@@ -72,13 +73,20 @@ public:
     }
   }
 
+  void OnConfigureFonts(ImFontAtlas *atlas) override
+  {
+    wet::settings::comparison::AddFonts(atlas);
+  }
+
   void OnCreateDialogs(rex::ui::ImGuiDrawer *drawer) override
   {
     wet::menu::SetExitWindow(window());
     wet::settings::input::Attach(window());
     wet::fov::Init(drawer);
+    wet::settings::comparison::Init(drawer, immediate_drawer(), [this]
+                                    { return HasInteractiveOverlay(); });
     wet::mouse::MouseLook::Get().Attach(window(), drawer, [this]
-                                      { return HasInteractiveOverlay(); });
+                                      { return HasInteractiveOverlay() || wet::settings::comparison::Active(); });
     wet::menu::AttachPointer(window());
   }
 
@@ -89,6 +97,7 @@ public:
 
   void OnPreTerminateTitle() override
   {
+    wet::settings::comparison::Shutdown();
     wet::menu::SetExitWindow(nullptr);
     wet::menu::DetachPointer();
     wet::mouse::MouseLook::Get().Detach();
@@ -101,6 +110,7 @@ public:
 
   void OnShutdown() override
   {
+    wet::settings::comparison::Shutdown();
     wet::menu::SetExitWindow(nullptr);
     wet::menu::DetachPointer();
     wet::mouse::MouseLook::Get().Detach();

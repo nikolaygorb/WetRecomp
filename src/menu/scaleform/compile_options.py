@@ -15,7 +15,7 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUTPUT = "options_bytecode.inc"
-SOURCES = ["options.as", "bindings.as", "carousel.as", "pointer.as"]
+SOURCES = ["options.as", "bindings.as", "compare.as", "carousel.as", "pointer.as"]
 # A one-frame SWF 8 whose frame script FFDec replaces with the sources.
 FIXTURE = bytes([70, 87, 83, 8, 28, 0, 0, 0, 8, 0, 0, 24, 1, 0,
                  8, 3, 150, 3, 0, 0, 120, 0, 23, 0, 64, 0, 0, 0])

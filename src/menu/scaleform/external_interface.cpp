@@ -2,6 +2,7 @@
 #include "menu/exit_game.h"
 #include "pointer.h"
 #include "settings/availability.h"
+#include "settings/compare/comparison.h"
 #include "settings/input/capture.h"
 #include "settings/session.h"
 
@@ -146,6 +147,8 @@ namespace
     else if (command == "dirty") REX_STORE_U8(result + 4, session.Dirty());
     else if (command == "apply") REX_STORE_U8(result + 4, session.Apply());
     else if (command == "discard") { session.Discard(); REX_STORE_U8(result + 4, true); }
+    else if (command == "compare") REX_STORE_U8(result + 4, wet::settings::comparison::Open(session));
+    else if (command == "compare_poll") REX_STORE_U8(result + 4, wet::settings::comparison::Finish(session));
     else if (command == "status") StringResult(ctx, base, call, result, session.Status());
     else if (command == "page" && count == 3)
       StringResult(ctx, base, call, result, session.Page(Argument(ctx, base, call, 2)));

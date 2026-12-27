@@ -133,7 +133,9 @@ namespace wet::mouse
 
   void MouseLook::SetMnkMouseLocked()
   {
-    rex::input::mnk::SetMouseLookActive(phase_ == Phase::kIdle && menu_pointer_until_ == Clock::time_point{});
+    // mnk hides the cursor when it takes the mouse, and knows only the SDK's overlays.
+    rex::input::mnk::SetMouseLookActive(phase_ == Phase::kIdle && menu_pointer_until_ == Clock::time_point{} &&
+                                        !overlay_wants_mouse_);
   }
 
   bool MouseLook::Moving(std::chrono::milliseconds window) const
@@ -225,6 +227,7 @@ namespace wet::mouse
     overlay_wants_mouse_ = (overlay_open_ && overlay_open_()) ||
                            (imgui_ && imgui_->GetIO().WantCaptureMouse);
     cursor_visible_ = window_->GetCursorVisibility() != rex::ui::Window::CursorVisibility::kHidden;
+    SetMnkMouseLocked();
   }
 
   MouseLook::UiTask MouseLook::BeginEngageLocked()

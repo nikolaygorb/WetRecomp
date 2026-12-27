@@ -38,6 +38,18 @@ set(WETRECOMP_SOURCES
     src/menu/scaleform/resource_file.cpp
     src/settings/availability.cpp
     src/settings/catalog.cpp
+    src/settings/compare/comparison.cpp
+    src/settings/compare/controls.cpp
+    src/settings/compare/guest_frame.cpp
+    src/settings/compare/layout.cpp
+    src/settings/compare/live_preview.cpp
+    src/settings/compare/options.cpp
+    src/settings/compare/painter.cpp
+    src/settings/compare/pause_look_hook.cpp
+    src/settings/compare/settle_timer.cpp
+    src/settings/compare/text.cpp
+    src/settings/compare/upscaler_status.cpp
+    src/settings/compare/viewer.cpp
     src/settings/config_transaction.cpp
     src/settings/input/capture.cpp
     src/settings/session.cpp

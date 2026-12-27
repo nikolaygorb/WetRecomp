@@ -12,10 +12,11 @@ namespace wet::settings
   bool Entry::Restart() const
   {
     const auto *flag = rex::cvar::GetFlagInfo(row.key);
-    // Applied while the game runs: the window, the picture fit and the aspect ratio
-    // (render/aspect_ratio.cpp follows display_aspect at the next frame).
-    const bool live = row.key == "fullscreen" || row.key == "present_letterbox" ||
-                      row.key == "display_aspect";
+    // Applied while the game runs: render/aspect_ratio.cpp follows display_aspect at the next frame.
+    constexpr std::string_view live_keys[] = {"fullscreen", "present_letterbox", "display_aspect",
+        "anisotropic_override", "native_temporal_upscaler", "native_scene_upscale", "wet_disable_depth_of_field"};
+    const bool live = row.kind == rex::launcher::RowKind::kKeybind ||
+                      std::ranges::find(live_keys, row.key) != std::end(live_keys);
     return !live || row.restart || (flag && flag->lifecycle != rex::cvar::Lifecycle::kHotReload);
   }
 
@@ -123,7 +124,8 @@ namespace wet::settings
     const auto unavailable = UnavailableReason(entry);
     const auto status = !unavailable.empty() ? unavailable : pending ?
       (entry.Changed() ? "APPLY THEN RESTART" : "RESTART GAME TO APPLY") :
-      entry.Restart() ? "TAKES EFFECT ON RESTART" : "";
+      entry.Restart() ? "TAKES EFFECT ON RESTART" :
+      kind == rex::launcher::RowKind::kKeybind && entry.Changed() ? "TAKES EFFECT ON APPLY" : "";
     return fmt::format("{}\t{}\t{}\t{}\t{}{}\t{}", entry.row.label, control, label, level,
                unavailable.empty() ? 1 : 0, restart, status);
   }
@@ -153,6 +155,14 @@ namespace wet::settings
                 : (current + (direction < 0 ? count - 1 : 1)) % count;
       entry.selected = entry.row.choices[next].value;
     }
+  }
+
+  void Session::Select(std::string_view key, std::string_view value)
+  {
+    const auto entry = std::ranges::find_if(entries_, [&](const auto &item) { return item.row.key == key; });
+    if (entry == entries_.end()) return;
+    for (const auto &choice : entry->row.choices)
+      if (CvarValue(choice.value) == value) entry->selected = choice.value;
   }
 
   bool Session::CanEditBinding(size_t index) const
