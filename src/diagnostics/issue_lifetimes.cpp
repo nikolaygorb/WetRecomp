@@ -2,6 +2,7 @@
 // Add to WetRecomp's sources and enable wet_issue_diagnostics at startup.
 // Existing broadphase_pairs.cpp and swf_image.cpp guards stay installed.
 #include "generated/default/wetrecomp_pch.h"
+#include "mod/button_icons/button_icons.h"
 
 #include <rex/cvar.h>
 
@@ -20,7 +21,6 @@ REX_EXTERN(__imp__sub_82EF0308);
 REX_EXTERN(__imp__sub_82F41AD8);
 REX_EXTERN(__imp__sub_832054F0);
 REX_EXTERN(__imp__sub_82B983A0);
-REX_EXTERN(__imp__sub_82B9AC80);
 REX_EXTERN(__imp__sub_82B9EB80);
 REX_EXTERN(__imp__sub_82B9EDA8);
 
@@ -160,12 +160,10 @@ REX_HOOK_RAW(sub_82B983A0) {
     REXLOG_WARN("WET issue17 lifetime table full: image {:08X} not tracked", image);
 }
 
-REX_HOOK_RAW(sub_82B9AC80) {
-  if (!Enabled()) { __imp__sub_82B9AC80(ctx, base); return; }
-  const uint32_t stream = ctx.r3.u32;
-  __imp__sub_82B9AC80(ctx, base);
-  const uint32_t image = ctx.r3.u32;
-  if (!image) return;
+// The stream image loader (82B9AC80) is hooked by mod/button_icons, which passes on the
+// stream and the image it returned.
+static void OnStreamImageLoaded(uint8_t* base, uint32_t stream, uint32_t image) {
+  if (!Enabled() || !image) return;
   // Successful loads append image+60 to the resource at stream+16, head +20.
   const uint32_t owner = REX_LOAD_U32(stream + 16);
   std::lock_guard lock(image_mutex);
@@ -175,6 +173,8 @@ REX_HOOK_RAW(sub_82B9AC80) {
     it->second.detach_begin = it->second.detach_end = 0;
   }
 }
+[[maybe_unused]] static const bool observing_loads =
+    (wet::button_icons::SetImageLoadedObserver(OnStreamImageLoaded), true);
 
 REX_HOOK_RAW(sub_82B9EB80) {
   if (!Enabled()) { __imp__sub_82B9EB80(ctx, base); return; }

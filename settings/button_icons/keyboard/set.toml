@@ -1,0 +1,12 @@
+# Keyboard and mouse icons (made by tools/button_icons/generate.py)
+# type: "controller" (files named after the controller button) or "keyboard"
+# (files named after the key bound to the button).
+type = "keyboard"
+
+# Colours of the symbol or label on the large ink-splat prompts; the settings
+# wet_button_icons_color_a ... _y override them.
+
+qte_color_a = "#B4D277"
+qte_color_b = "#A24849"
+qte_color_x = "#4566CB"
+qte_color_y = "#EA8618"

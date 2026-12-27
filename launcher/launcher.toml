@@ -169,6 +169,17 @@ default = false
 enable_if = { key = "wet_mouse_look", value = true }
 help = "Moving the mouse right looks left."
 
+[[row]]
+page = "Controls"
+key = "wet_button_icons"
+file = "mapping"
+kind = "choice"
+label = "Button icons"
+choices = [["xbox", "Xbox"], ["playstation", "PlayStation"], ["keyboard", "Keyboard"]]
+default = "xbox"
+restart = true
+help = "Button icons in menus and prompts: the original Xbox ones, PlayStation ones (cross, circle, square, triangle, L1/R1/L2/R2, D-pad), or the keyboard and mouse keys bound in Controls. Other icon sets (folders in settings/button_icons) can be typed into mapping.toml. The large prompts take their colours from wet_button_icons_color_* in mapping.toml."
+
 #------------------------------------------------------------------------------
 # Advanced
 #------------------------------------------------------------------------------

@@ -19,6 +19,7 @@ The game's physics is fixed for frame rates above the console's 30 FPS: bodies a
 - **Mouse in menus**: in the main and pause menus, left-click selects, right-click goes back, and the wheel scrolls lists and turns the main menu carousel.
 - **PC Settings menu**: **Options > PC Settings** in the main or pause menu edits game, controls (key bindings), graphics and display settings from inside the game; screen mode applies at once, most other changes after a restart. See [`settings/README.md`](settings/README.md#in-game-pc-settings).
 - **Ultrawide**: `display_aspect` (`auto` by default) shows more at the sides on 21:9 and 32:9 screens in gameplay and cutscenes. The HUD, menus, movies and loading screens stay 16:9 in the centre. See [`settings/README.md`](settings/README.md).
+- **Button icons**: `wet_button_icons` in `settings/mapping.toml` (or Options > PC Settings > Controls) swaps the Xbox button icons in menus and prompts for an **icon set** of PNG files: **PlayStation** (✕ ○ □ △, L1/R1/L2/R2, a new D-pad), the **keyboard and mouse keys** you bound, or your own set for any other controller, with no rebuild. Works with both renderers. See [`settings/button_icons`](settings/button_icons/README.md).
 
 ## Project completion
 

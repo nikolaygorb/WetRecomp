@@ -47,6 +47,20 @@ wet_mouse_sensitivity = 2.0
 wet_mouse_invert_x = false
 wet_mouse_invert_y = false
 
+# Button icons in menus and prompts (src/mod/button_icons): "xbox" keeps the game's own
+# icons, any other value is the name of an icon set, a folder of PNG files in
+# settings/button_icons: "playstation" (cross/circle/square/triangle, L1/R1/L2/R2, ...) and
+# "keyboard" (the key or mouse button bound below, keybind_*) come with the game, and you can
+# add your own for any controller, see settings/button_icons/README.md. Icons are replaced as
+# the game loads them, so this works with every renderer; change it, then restart.
+wet_button_icons = "xbox"
+# Colours (#RRGGBB) of the symbol or label on the large ink-splat buttons (quick-time events
+# and the Continue prompt) for A, B, X and Y. Empty = the icon set's own colours (set.toml).
+wet_button_icons_color_a = ""
+wet_button_icons_color_b = ""
+wet_button_icons_color_x = ""
+wet_button_icons_color_y = ""
+
 # ─────────────────────────────────────────────────────────────
 # Keyboard bindings (X, Y and the triggers differ from the SDK defaults)
 # ─────────────────────────────────────────────────────────────

@@ -1,0 +1,12 @@
+# PlayStation button icons (made by tools/button_icons/generate.py)
+# type: "controller" (files named after the controller button) or "keyboard"
+# (files named after the key bound to the button).
+type = "controller"
+
+# Colours of the symbol or label on the large ink-splat prompts; the settings
+# wet_button_icons_color_a ... _y override them.
+
+qte_color_a = "#8FA6F5"
+qte_color_b = "#F26B75"
+qte_color_x = "#E58FD0"
+qte_color_y = "#5FD4B0"

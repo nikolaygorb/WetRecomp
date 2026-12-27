@@ -5,7 +5,7 @@ Two checked-in config files loaded automatically at startup:
 | File | Covers |
 |---|---|
 | [`hardware.toml`](hardware.toml) | Renderer, window, vsync, resolution, debug, gameplay patches |
-| [`mapping.toml`](mapping.toml) | Input backend, keyboard bindings, native mouse look |
+| [`mapping.toml`](mapping.toml) | Input backend, keyboard bindings, native mouse look, button icons |
 
 Reference pages copied from the ReXGlue SDK (`thirdparty/rexglue-sdk/docs/`):
 
@@ -103,6 +103,17 @@ Unknown keys (not defined by the SDK or the title in this build) are ignored wit
 | `wet_mouse_look` | `true` | Native mouse look: the mouse turns the third-person camera directly, skipping the stick response curve, turn speed and slow motion. Orbit limits and the in-game invert options still apply. Hooks in [`src/mod/mouse_look/hook.cpp`](../src/mod/mouse_look/hook.cpp). Needs `mnk_mode` and `mnk_mouse` |
 | `wet_mouse_sensitivity` | `2.0` | Native mouse look: camera turn per mouse count = 0.022° × this (`0.01`–`100.0`) |
 | `wet_mouse_invert_x` / `wet_mouse_invert_y` | `false` | Invert native mouse look axes, on top of the in-game options |
+| `wet_button_icons` | `"xbox"` | Button icons in menus and prompts: `"xbox"` (the game's own) or the name of an icon set folder in `settings/button_icons`: `"playstation"`, `"keyboard"`, or your own. Restart after changing. See [Button icons](#button-icons) |
+| `wet_button_icons_color_a` / `_b` / `_x` / `_y` | `""` | Colour (`#RRGGBB`) of the symbol or label on the large ink-splat prompts (quick-time events, Continue prompt). Empty = the icon set's own colour (`qte_color_*` in its `set.toml`) |
+| `wet_button_icons_dir` | `"settings/button_icons"` | Folder that holds the icon sets, relative to the folder `settings` is in |
+
+### Button icons
+
+`wet_button_icons` replaces the Xbox button icons as the game loads them, in memory, before it makes its textures. So it works with the native and the xenos renderer and needs no texture pack. The icons come from **icon sets**: folders of plain PNG files in [`button_icons/`](button_icons/README.md), so they can be edited, or new sets added for other controllers, without rebuilding. Source: [`src/mod/button_icons`](../src/mod/button_icons/button_icons.cpp).
+
+- **`"playstation"`**: the PlayStation counterpart of each button. Stick icons are unchanged.
+- **`"keyboard"`**: each icon shows the key or mouse button bound to that controller button (`keybind_a`, `keybind_left_trigger`, `keybind_dpad_up` ... below), so rebinding a key changes its icon after a restart. If a binding lists several keys, the first one that has an icon is shown. The large prompts get a keycap with the key name in the Xbox button colour. The plain, left/right and up/down D-pad icons and the stick icons keep their Xbox look.
+- **Your own set**: copy the `playstation` folder, redraw the PNGs and set `wet_button_icons` to the folder's name. A button without a file keeps its Xbox icon.
 
 Keyboard bindings (`keybind_a`, `keybind_lstick_up`, ...) have sensible WASD-style defaults in the file. Rebind any of them the same way; besides keys they take `LMB`, `RMB`, `MMB`, the side buttons `MB4` / `MB5` and the wheel `WheelUp` / `WheelDown`. The file differs from the SDK's compiled defaults on four keys: X = `Q`, Y = `E` (SDK: `L`, `P`), left trigger = `I,RMB`, right trigger = `O,LMB` (SDK: `Q,I`, `E,O`).
 

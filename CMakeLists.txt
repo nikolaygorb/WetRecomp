@@ -60,6 +60,7 @@ set(WETRECOMP_SOURCES
     src/platform/skip_intro.cpp
     src/mod/mouse_look/mouse_look.cpp
     src/mod/mouse_look/hook.cpp
+    src/mod/button_icons/button_icons.cpp
     src/mod/fov/fov_hook.cpp
     src/mod/fov/fov_settings.cpp
 )
