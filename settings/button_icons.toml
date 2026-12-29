@@ -1,0 +1,120 @@
+# Where WET keeps its button icons, for the SDK's button_icons setting
+# (docs/texture-replacement.md of the SDK, "Button icons"). key: the hash of the game's texture;
+# rect: x, y, width, height of an icon in it. No pictures here: the SDK draws them.
+
+sheet = [
+  # Beige.
+  { key = "be1756a7d2bb2ef3", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "a", rect = [0, 0, 32, 32] }] },  # button_A_b
+  { key = "1ed0f8a93a809e63", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "b", rect = [0, 0, 32, 32] }] },  # button_B_b
+  { key = "bdb31d024d3ffc72", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "dpad", rect = [0, 0, 32, 32] }] },  # button_DPad_b
+  { key = "5d0089bfbd198db4", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "dpad_down", rect = [0, 0, 32, 32] }] },  # button_Down_b
+  { key = "98ac40da733b4539", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "left_shoulder", rect = [0, 0, 32, 32] }] },  # button_LB_b
+  { key = "e5865a2b0c49ba85", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "lstick_press", rect = [0, 0, 32, 32] }] },  # button_LPress_b
+  { key = "63350662ad05fcb1", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "left_trigger", rect = [0, 0, 32, 32] }] },  # button_LT_b
+  { key = "eab4612c8ce0087e", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "lstick", rect = [0, 0, 32, 32] }] },  # button_LThumb_b
+  { key = "b3885e4d86da869d", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "dpad_x", rect = [0, 0, 32, 32] }] },  # button_LeftRight_b
+  { key = "942093ad547529d5", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "dpad_left", rect = [0, 0, 32, 32] }] },  # button_Left_b
+  { key = "bd94c756a83019c1", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "right_shoulder", rect = [0, 0, 32, 32] }] },  # button_RB_b
+  { key = "70de8c7f85bc8886", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "rstick_press", rect = [0, 0, 32, 32] }] },  # button_RPress_b
+  { key = "4b7b6dc1328b8faa", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "right_trigger", rect = [0, 0, 32, 32] }] },  # button_RT_b
+  { key = "e96abff008362069", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "rstick", rect = [0, 0, 32, 32] }] },  # button_RThumb_b
+  { key = "e66d0e68107f35e4", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "dpad_right", rect = [0, 0, 32, 32] }] },  # button_Right_b
+  { key = "085d687868b41580", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "back", rect = [0, 0, 32, 32] }] },  # button_Select_b
+  { key = "d5e5249676e460d5", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "start", rect = [0, 0, 32, 32] }] },  # button_Start_b
+  { key = "a0ad3668956ff27b", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "dpad_y", rect = [0, 0, 32, 32] }] },  # button_UpDown_b
+  { key = "427288e4a4a16f2a", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "dpad_up", rect = [0, 0, 32, 32] }] },  # button_Up_b
+  { key = "54116c449b61855a", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "x", rect = [0, 0, 32, 32] }] },  # button_X_b
+  { key = "1b624c9c8140e38d", size = [32, 32], format = 20, ink = "#A9A38B", cells = [{ button = "y", rect = [0, 0, 32, 32] }] },  # button_Y_b
+  # Black (shadows).
+  { key = "9ba01d890c03f164", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "a", rect = [0, 0, 32, 32] }] },  # button_A_bk
+  { key = "33b17a2b55862837", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "b", rect = [0, 0, 32, 32] }] },  # button_B_bk
+  { key = "37cd911027409552", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "dpad", rect = [0, 0, 32, 32] }] },  # button_DPad_bk
+  { key = "22c365cd9cccd3c5", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "dpad_down", rect = [0, 0, 32, 32] }] },  # button_Down_bk
+  { key = "006ef6b7d25debf1", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "left_shoulder", rect = [0, 0, 32, 32] }] },  # button_LB_bk
+  { key = "2acc5493641a8012", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "lstick_press", rect = [0, 0, 32, 32] }] },  # button_LPress_bk
+  { key = "ae70d6f8a4a0c4cf", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "left_trigger", rect = [0, 0, 32, 32] }] },  # button_LT_bk
+  { key = "460f41f8094c568d", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "lstick", rect = [0, 0, 32, 32] }] },  # button_LThumb_bk
+  { key = "dcf75a4982f4b6c9", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "dpad_x", rect = [0, 0, 32, 32] }] },  # button_LeftRight_bk
+  { key = "cd762885c9af97eb", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "dpad_left", rect = [0, 0, 32, 32] }] },  # button_Left_bk
+  { key = "991bab9dbc038575", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "right_shoulder", rect = [0, 0, 32, 32] }] },  # button_RB_bk
+  { key = "8af07705e1fa113b", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "rstick_press", rect = [0, 0, 32, 32] }] },  # button_RPress_bk
+  { key = "a5388367155997bc", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "right_trigger", rect = [0, 0, 32, 32] }] },  # button_RT_bk
+  { key = "9327fb95cd1f59fb", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "rstick", rect = [0, 0, 32, 32] }] },  # button_RThumb_bk
+  { key = "21393de06bdfef8d", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "dpad_right", rect = [0, 0, 32, 32] }] },  # button_Right_bk
+  { key = "fa2d06fa6ac87acd", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "back", rect = [0, 0, 32, 32] }] },  # button_Select_bk
+  { key = "724bb3768c9fc08f", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "start", rect = [0, 0, 32, 32] }] },  # button_Start_bk
+  { key = "972e9801334e522f", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "dpad_y", rect = [0, 0, 32, 32] }] },  # button_UpDown_bk
+  { key = "728591e4d120db5b", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "dpad_up", rect = [0, 0, 32, 32] }] },  # button_Up_bk
+  { key = "8988d744bb7de7fe", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "x", rect = [0, 0, 32, 32] }] },  # button_X_bk
+  { key = "8779cf7f8cb428fa", size = [32, 32], format = 20, ink = "#000000", cells = [{ button = "y", rect = [0, 0, 32, 32] }] },  # button_Y_bk
+  # Dark green.
+  { key = "36aa2ca15ba05f29", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "a", rect = [0, 0, 32, 32] }] },  # button_A_dg
+  { key = "3af603ca98d9e778", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "b", rect = [0, 0, 32, 32] }] },  # button_B_dg
+  { key = "f3304d2f77da35be", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "dpad", rect = [0, 0, 32, 32] }] },  # button_DPad_dg
+  { key = "1480136ac679e21e", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "dpad_down", rect = [0, 0, 32, 32] }] },  # button_Down_dg
+  { key = "691f10614037b907", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "left_shoulder", rect = [0, 0, 32, 32] }] },  # button_LB_dg
+  { key = "58b5208d51fe1912", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "lstick_press", rect = [0, 0, 32, 32] }] },  # button_LPress_dg
+  { key = "4f37f39b95c1a741", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "left_trigger", rect = [0, 0, 32, 32] }] },  # button_LT_dg
+  { key = "915eff8922512249", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "lstick", rect = [0, 0, 32, 32] }] },  # button_LThumb_dg
+  { key = "812ff114365f1746", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "dpad_x", rect = [0, 0, 32, 32] }] },  # button_LeftRight_dg
+  { key = "800805ca1a34d22c", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "dpad_left", rect = [0, 0, 32, 32] }] },  # button_Left_dg
+  { key = "55a590cac42dee59", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "right_shoulder", rect = [0, 0, 32, 32] }] },  # button_RB_dg
+  { key = "8bdf0e6556e41980", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "rstick_press", rect = [0, 0, 32, 32] }] },  # button_RPress_dg
+  { key = "1821f21d51a3dbc1", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "right_trigger", rect = [0, 0, 32, 32] }] },  # button_RT_dg
+  { key = "cfec56ea7cbce4cd", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "rstick", rect = [0, 0, 32, 32] }] },  # button_RThumb_dg
+  { key = "aeb4b565c7107a3c", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "dpad_right", rect = [0, 0, 32, 32] }] },  # button_Right_dg
+  { key = "04322247a4316b8a", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "back", rect = [0, 0, 32, 32] }] },  # button_Select_dg
+  { key = "7d68387f45ba056f", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "start", rect = [0, 0, 32, 32] }] },  # button_Start_dg
+  { key = "f77401ba34ca3a1a", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "dpad_y", rect = [0, 0, 32, 32] }] },  # button_UpDown_dg
+  { key = "5ba34e939077afc2", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "dpad_up", rect = [0, 0, 32, 32] }] },  # button_Up_dg
+  { key = "0a587491125c4495", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "x", rect = [0, 0, 32, 32] }] },  # button_X_dg
+  { key = "a802af37603b0215", size = [32, 32], format = 20, ink = "#2E3833", cells = [{ button = "y", rect = [0, 0, 32, 32] }] },  # button_Y_dg
+  # Green.
+  { key = "6a04cff774ff1f17", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "a", rect = [0, 0, 32, 32] }] },  # button_A_g
+  { key = "d1d9165289e5d4dd", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "b", rect = [0, 0, 32, 32] }] },  # button_B_g
+  { key = "95024287b5011859", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "dpad", rect = [0, 0, 32, 32] }] },  # button_DPad_g
+  { key = "72231ecdc4169f44", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "dpad_down", rect = [0, 0, 32, 32] }] },  # button_Down_g
+  { key = "0bdf7f14d0c309c7", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "left_shoulder", rect = [0, 0, 32, 32] }] },  # button_LB_g
+  { key = "1dad05c9a48a0847", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "lstick_press", rect = [0, 0, 32, 32] }] },  # button_LPress_g
+  { key = "3113f0d6ba78e0f1", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "left_trigger", rect = [0, 0, 32, 32] }] },  # button_LT_g
+  { key = "723cc84ab915d9e7", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "lstick", rect = [0, 0, 32, 32] }] },  # button_LThumb_g
+  { key = "60239770c24046cf", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "dpad_x", rect = [0, 0, 32, 32] }] },  # button_LeftRight_g
+  { key = "8e7324a48ba3945f", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "dpad_left", rect = [0, 0, 32, 32] }] },  # button_Left_g
+  { key = "89a61219e6b646d8", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "right_shoulder", rect = [0, 0, 32, 32] }] },  # button_RB_g
+  { key = "59fd17160034d4ec", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "rstick_press", rect = [0, 0, 32, 32] }] },  # button_RPress_g
+  { key = "90b039a95bb5cfd9", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "right_trigger", rect = [0, 0, 32, 32] }] },  # button_RT_g
+  { key = "109a8b443637b135", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "rstick", rect = [0, 0, 32, 32] }] },  # button_RThumb_g
+  { key = "e61f6c4a2e580c2c", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "dpad_right", rect = [0, 0, 32, 32] }] },  # button_Right_g
+  { key = "ad6143a58aad3b75", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "back", rect = [0, 0, 32, 32] }] },  # button_Select_g
+  { key = "d0fbb16e366ec662", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "start", rect = [0, 0, 32, 32] }] },  # button_Start_g
+  { key = "d3963f566f00fb53", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "dpad_y", rect = [0, 0, 32, 32] }] },  # button_UpDown_g
+  { key = "6ee9e9c8d5f5dd31", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "dpad_up", rect = [0, 0, 32, 32] }] },  # button_Up_g
+  { key = "e91eaaa707d5eea8", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "x", rect = [0, 0, 32, 32] }] },  # button_X_g
+  { key = "cc127705ee0a09fe", size = [32, 32], format = 20, ink = "#54675F", cells = [{ button = "y", rect = [0, 0, 32, 32] }] },  # button_Y_g
+  # Selected.
+  { key = "be0b9397ae937efb", size = [32, 32], format = 20, ink = "#A9A18B", cells = [{ button = "a", rect = [0, 0, 32, 32] }] },  # button_A_s
+  # By number.
+  { key = "d77bac49a211c594", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "x", rect = [0, 0, 32, 32] }] },  # button_1
+  { key = "39e429a5a28a29f4", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "a", rect = [0, 0, 32, 32] }] },  # button_2
+  { key = "486dce873dd4236a", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "b", rect = [0, 0, 32, 32] }] },  # button_3
+  { key = "870a16743d21bb69", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "y", rect = [0, 0, 32, 32] }] },  # button_4
+  { key = "f53f732d8ee049c7", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "left_shoulder", rect = [0, 0, 32, 32] }] },  # button_5
+  { key = "439c665687ef4d90", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "right_shoulder", rect = [0, 0, 32, 32] }] },  # button_6
+  { key = "7f19bcbcdb7548de", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "left_trigger", rect = [0, 0, 32, 32] }] },  # button_7
+  { key = "12bbc7c74fb56d57", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "right_trigger", rect = [0, 0, 32, 32] }] },  # button_8
+  { key = "aac2d0807176b44d", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "back", rect = [0, 0, 32, 32] }] },  # button_9
+  { key = "f60e82c6aa0b039a", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "start", rect = [0, 0, 32, 32] }] },  # button_10
+  { key = "c63c40f1b21bbb08", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "dpad_down", rect = [0, 0, 32, 32] }] },  # button_11
+  { key = "4742a50601f42d74", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "dpad_up", rect = [0, 0, 32, 32] }] },  # button_12
+  { key = "4813150e1a59c0da", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "dpad_left", rect = [0, 0, 32, 32] }] },  # button_13
+  { key = "2bea566155c1a0dd", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "dpad_right", rect = [0, 0, 32, 32] }] },  # button_14
+  { key = "e03db44c1c29e0f0", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "lstick_press", rect = [0, 0, 32, 32] }] },  # button_15
+  { key = "7f6d951fadcf8a32", size = [32, 32], format = 20, ink = "#DECCB1", cells = [{ button = "rstick_press", rect = [0, 0, 32, 32] }] },  # button_16
+  # The card screen.
+  { key = "3ed66c958758db26", size = [32, 32], format = 20, ink = "#A4A193", cells = [{ button = "a", rect = [0, 0, 32, 32] }] },  # SelectCardButton
+  # Timed presses: a disc on an ink blot.
+  { key = "71c6489f1c4150eb", size = [64, 64], format = 20, cells = [{ button = "a", rect = [10, 10, 42, 42] }] },  # button_a
+  { key = "99840ecfcd14bbee", size = [64, 64], format = 20, cells = [{ button = "b", rect = [10, 10, 42, 42] }] },  # button_b
+  { key = "d93ffbeffe4821a3", size = [64, 64], format = 20, cells = [{ button = "x", rect = [10, 10, 42, 42] }] },  # button_x
+  { key = "3431c1fe3141608c", size = [64, 64], format = 20, cells = [{ button = "y", rect = [10, 10, 42, 42] }] },  # button_y
+]

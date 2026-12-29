@@ -14,6 +14,7 @@ The game's physics is fixed for frame rates above the console's 30 FPS: bodies a
 
 ## Mods
 
+- **Xbox / PlayStation / Keyboard+Mouse hints**: the original key-press prompts have been replaced by an automatic detection mode.
 - **Field of view slider**: press **F6** in game to widen or narrow the view (75–220% of the original). Cutscenes keep their original framing. Use Save to config in the F4 Settings overlay to keep the value.
 - **Mouse look**: the mouse turns the camera directly, with adjustable sensitivity and inversion in `settings/mapping.toml`.
 - **Mouse in menus**: in the main and pause menus, left-click selects, right-click goes back, and the wheel scrolls lists and turns the main menu carousel.
@@ -79,3 +80,4 @@ Logs land in `out\build\<preset>\logs\*.log`.
 - [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk)
 - [extract-xiso](https://github.com/XboxDev/extract-xiso)
 - [xenia](https://github.com/xenia-project/xenia) / [xenia-canary](https://github.com/xenia-canary/xenia-canary)
+- [Pottty](https://github.com/Pottty) who [brings](https://github.com/nikolaygorb/WetRecomp/pull/22) idea for Xbox/PS/KB icon exchange.

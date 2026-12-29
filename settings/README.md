@@ -6,6 +6,7 @@ Two checked-in config files loaded automatically at startup:
 |---|---|
 | [`hardware.toml`](hardware.toml) | Renderer, window, vsync, resolution, debug, gameplay patches |
 | [`mapping.toml`](mapping.toml) | Input backend, keyboard bindings, native mouse look |
+| [`button_icons.toml`](button_icons.toml) | Where the game's textures have button icons, for the `button_icons` setting. Not a settings file: nothing to change here |
 
 Reference pages copied from the ReXGlue SDK (`thirdparty/rexglue-sdk/docs/`):
 
@@ -105,6 +106,7 @@ Unknown keys (not defined by the SDK or the title in this build) are ignored wit
 |---|---|---|
 | `input_backend` | `"sdl"` | `"sdl"`, `"xinput"`, or `"nop"` |
 | `hid_mappings_file` | `"gamecontrollerdb.txt"` | Extra SDL gamepad mappings, or `""` to skip |
+| `button_icons` | `"auto"` | Button icons in the game's prompts: `original` (Xbox), `playstation`, `keyboard` (your key bindings; of several keys the first in the list) or `auto` (the device used last). Changes while the game runs. The textures they are in are listed in [`button_icons.toml`](button_icons.toml). |
 | `guide_button` | `true` | Route Guide/PS button to guest |
 | `mnk_mode` | `true` | Keyboard-as-controller, merged with any physical pad |
 | `mnk_mouse` | `true` | Route mouse to right stick |
@@ -113,7 +115,7 @@ Unknown keys (not defined by the SDK or the title in this build) are ignored wit
 | `wet_mouse_sensitivity` | `2.0` | Native mouse look: camera turn per mouse count = 0.022° × this (`0.01`–`100.0`) |
 | `wet_mouse_invert_x` / `wet_mouse_invert_y` | `false` | Invert native mouse look axes, on top of the in-game options |
 
-Keyboard bindings (`keybind_a`, `keybind_lstick_up`, ...) have sensible WASD-style defaults in the file. Rebind any of them the same way; besides keys they take `LMB`, `RMB`, `MMB`, the side buttons `MB4` / `MB5` and the wheel `WheelUp` / `WheelDown`. The file differs from the SDK's compiled defaults on four keys: X = `Q`, Y = `E` (SDK: `L`, `P`), left trigger = `I,RMB`, right trigger = `O,LMB` (SDK: `Q,I`, `E,O`).
+Keyboard bindings (`keybind_a`, `keybind_lstick_up`, ...) have sensible WASD-style defaults in the file. Rebind any of them the same way; besides keys they take `LMB`, `RMB`, `MMB`, the side buttons `MB4` / `MB5` and the wheel `WheelUp` / `WheelDown`. The file differs from the SDK's compiled defaults on four keys: X = `Q`, Y = `E` (SDK: `L`, `P`), left trigger = `RMB,I`, right trigger = `LMB,O` (SDK: `Q,I`, `E,O`).
 
 ## Caveats
 
