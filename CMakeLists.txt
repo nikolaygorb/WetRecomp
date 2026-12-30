@@ -67,6 +67,7 @@ set(WETRECOMP_SOURCES
     src/render/native_memory_hook.cpp
     src/render/engine/engine.cpp
     src/render/engine/render_hooks.cpp
+    src/render/shader_loading_hook.cpp
     src/render/engine/scene_probe.cpp
     src/platform/language_hook.cpp
     src/platform/skip_intro.cpp
